@@ -1,6 +1,6 @@
 # Rubion Technologies — Website Source of Truth
 
-**Status:** v0.2: Phase 1 site built on placeholders and awaiting Rubion content
+**Status:** v0.3: Phase 1 site built (with the motion layer) on placeholders, awaiting Rubion content
 **Last updated:** 2026-12-09
 **Decision owner:** the Rubion project owner. Claude records decisions but does not decide company facts.
 
@@ -69,7 +69,7 @@ The owner decided on 2026-12-09 to **follow the brand guide for colours**. The f
 | Polished Ruby on Obsidian/Deep Ruby | 3.29 ✗ | Dark surfaces use the `onDark` button (Pearl fill, Deep Ruby text) and a **Pearl focus ring** (`.surface-dark`) |
 | Rose Gold text on Pearl | 2.85 ✗ | Rose Gold is not used for text |
 | Focus visibility | — | 2px outline, 3px offset, on every interactive element |
-| Motion | — | No JS animation. CSS transitions are switched off under `prefers-reduced-motion`. |
+| Motion | — | Every animation is switched off under `prefers-reduced-motion`. Content is fully visible without JavaScript (see §3a). |
 
 The automated axe check (WCAG 2.1 A/AA tags) finds no serious or critical violations on 29 pages, including the placeholder detail pages, at desktop and mobile sizes (`tests/e2e/a11y.spec.ts`).
 
@@ -92,6 +92,37 @@ On 2026-12-09 the owner decided to follow the build prompt for typography. The f
 | Technical (step numbers, tags) | JetBrains Mono | 13–14px |
 
 The custom size names must stay registered in `src/lib/utils.ts` (tailwind-merge). Otherwise `text-h2` is mistaken for a colour and dropped.
+
+---
+
+## 3a. Motion and micro-interactions
+
+On 2026-12-09 the owner asked for the site to be as dramatic and interesting as cqubedigital.com, including its subtle micro-interactions. The patterns come from that site; the expression is Rubion's own (gem, ruby palette, serif display). No text, layout or artwork is copied.
+
+| Effect | Where | Implementation |
+|---|---|---|
+| Gem facets assemble on load, light sweep, gentle bob | Home hero | `components/brand/gem-mark.tsx` (24 facets from the brand SVG) |
+| Headline rises word by word | Hero H1s (on load); section H2s (on scroll) | `<SplitWords>`, rendered on the server |
+| Ruby italic accent phrase | Display headings | DM Serif Display Italic (`<Accent>` / `<AccentDark>`) |
+| Reveal on scroll, staggered lists | Every section | `data-reveal`, `data-stagger` |
+| Scroll-scrubbed statement | Home "Who we are" | `<ScrubText>` |
+| Service-arm marquee (pauses on hover) | Home | `<Marquee>` |
+| Cursor spotlight, tilt and lift | Cards | `data-spotlight`, `data-tilt` |
+| Magnetic buttons | Hero, CTA and header buttons | `data-magnetic` |
+| Fill-slide hover, arrow turn, drawn underlines | Buttons and links | `.btn-fx`, `.link-fx`, `.nav-fx` |
+| Mouse and scroll parallax, drifting glow, grid, film grain | Heroes, dark bands | `data-mouse-parallax`, `data-parallax`, `.glow-drift`, `.bg-grid` |
+| Header hides on scroll down and returns on scroll up | Site header | `data-header` (transform only, so no layout shift) |
+| Page enter, dropdown pop, drawer slide | Navigation | `app/template.tsx`, `.menu-pop`, `.drawer-slide` |
+
+Rules:
+- There is no animation library; one client component (`components/motion/motion-controller.tsx`, about 4 KB) drives everything.
+- Content is visible without JavaScript. Elements already on screen at load are never hidden.
+- Pointer effects run only on fine-pointer devices.
+- Under `prefers-reduced-motion`, nothing moves and everything is shown at once.
+- Animate `transform`, `translate` and `opacity` only.
+- Never put a reveal and a tilt on the same element: use a wrapper.
+
+Type-scale change for impact (owner request): the home display H1 goes up to 84px, interior hero H1s are 48px from 640px wide, and the large section statements are 36–56px. The minimum body size is unchanged at 16px.
 
 ---
 
@@ -173,7 +204,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | PRD item | Current state | Reason / next step |
 |---|---|---|
 | Sanity CMS | **Not connected.** A typed local content layer in `src/content` mirrors the PRD §7 content types. | Connect it once the CMS and account exist; pages read through the same types. |
-| Framer Motion | Not used. Restrained CSS transitions only. | Keeps the bundle small, which matters for the 4G target (C4). |
+| Framer Motion | Not used. CSS plus one small vanilla controller (§3a). | Keeps the bundle small, which matters for the 4G target (C4). |
 | Site search (Algolia/Meilisearch) | Client-side filter | Swap in a hosted search once the article volume justifies it. |
 | i18n routing | English only, with `lang="en-NG"`. Locale-prefixed routing is not scaffolded. | Add it when a second language is planned. |
 | Storybook | Not set up | Optional. Components are small and token-driven. |
@@ -217,6 +248,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-09 | Use placeholders wherever business content is uncertain | Owner |
 | 2026-12-09 | Code lives in `github.com/chukwuvidera/Rubion-website` | Owner |
 | 2026-12-09 | Header is Deep Ruby with the on-dark logo; heroes are Pearl so the ruby CTA stays on Pearl | Claude (follows the brand rule) |
+| 2026-12-09 | Make the site as dramatic as cqubedigital.com, with its micro-interactions (§3a). This supersedes the "Trukkas simplicity first" direction for motion and scale. | Owner |
 
 ---
 
@@ -226,3 +258,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 |---|---|
 | 2026-12-09 | v0.1: discovery document created (outside the repo). |
 | 2026-12-09 | v0.2: owner decisions applied and PRD/BIS reconciled. Phase 1 site built with all routes, forms, SEO, consent, tests and CI. Document moved into the repo. |
+| 2026-12-09 | v0.3: added the motion and micro-interaction layer (§3a), the home page redesign, DM Serif Display Italic, and a footer brand line ("Precision. Trust. Impact." from Brand Guideline p2). |

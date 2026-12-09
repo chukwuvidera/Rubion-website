@@ -29,7 +29,7 @@ export default function SolutionsPage() {
         <h2 id="arms-title" className="sr-only">
           Service arms
         </h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {solutions.map((arm) => (
             <li key={arm.slug}>
               <SolutionCard arm={arm} />
@@ -50,7 +50,7 @@ export default function SolutionsPage() {
           </div>
           <div className="lg:col-span-7">
             <h3 className="text-h3 font-semibold text-obsidian">Ways to work with us</h3>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            <ul data-stagger className="mt-6 grid gap-4 sm:grid-cols-3">
               {Object.values(engagementModelInfo).map((m) => (
                 <li key={m.name} className="rounded-[var(--radius-card)] bg-white p-5 shadow-[var(--shadow-card)]">
                   <p className="font-semibold text-obsidian">{m.name}</p>

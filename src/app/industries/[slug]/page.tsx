@@ -46,7 +46,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         actions={<ButtonLink href="/contact#consulting">Request a Consulting Engagement</ButtonLink>}
         aside={
           <div className="hidden justify-center lg:flex">
-            <span className="flex size-44 items-center justify-center rounded-full bg-white shadow-[var(--shadow-card)]">
+            <span className="bob flex size-44 items-center justify-center rounded-full bg-white shadow-[var(--shadow-card-hover)] ring-8 ring-white/60">
               <FeatureIcon name={industry.icon} size={88} className="text-ruby" />
             </span>
           </div>
@@ -54,7 +54,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       />
       <Section aria-labelledby="challenges-title">
         <SectionHeading id="challenges-title" overline="The context" title="Common challenges in the sector" />
-        <ul className="mt-10 grid gap-4 md:grid-cols-2">
+        <ul data-stagger className="mt-10 grid gap-4 md:grid-cols-2">
           {industry.challenges.map((c) => (
             <li key={c} className="flex gap-3 rounded-[var(--radius-card)] bg-white p-5 text-charcoal shadow-[var(--shadow-card)]">
               <WarningCircle size={24} weight="duotone" aria-hidden="true" className="shrink-0 text-ruby" />
@@ -65,7 +65,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       </Section>
       <Section tone="mist" aria-labelledby="help-title">
         <SectionHeading id="help-title" overline="How Rubion helps" title="Relevant services" />
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {arms.map((arm) => (
             <li key={arm.slug}>
               <SolutionCard arm={arm} />
@@ -76,7 +76,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       {studies.length ? (
         <Section aria-labelledby="studies-title">
           <SectionHeading id="studies-title" overline="Proof" title={`Case studies in ${industry.name}`} />
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
             {studies.map((c) => (
               <li key={c.slug}>
                 <CaseStudyCard study={c} />

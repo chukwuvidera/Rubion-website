@@ -25,7 +25,7 @@ export default function IndustriesPage() {
       />
       <Section aria-labelledby="focus-title">
         <SectionHeading id="focus-title" title="Our focus sectors" />
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
           {launchIndustries.map((i) => (
             <li key={i.slug}>
               <IndustryCard industry={i} />
@@ -39,7 +39,7 @@ export default function IndustriesPage() {
           title="Sectors we are expanding into"
           intro="Sector pages for these industries will follow. In the meantime, contact us to discuss your requirements."
         />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {laterIndustries.map((i) => (
             <li
               key={i.slug}

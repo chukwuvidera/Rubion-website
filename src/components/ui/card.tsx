@@ -6,13 +6,16 @@ import { cn } from "@/lib/utils";
 export function Card({
   className,
   accent,
+  tilt = false,
   children,
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & { accent?: string }) {
+}: React.HTMLAttributes<HTMLDivElement> & { accent?: string; tilt?: boolean }) {
   return (
     <div
+      data-spotlight=""
+      data-tilt={tilt ? "5" : undefined}
       className={cn(
-        "relative flex flex-col rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]",
+        "group relative flex flex-col rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)]",
         accent && "border-t-[3px]",
         className,
       )}
@@ -53,7 +56,12 @@ export function CardLink({
 export function CardMore({ children = "Read more" }: { children?: React.ReactNode }) {
   return (
     <span aria-hidden="true" className="mt-auto inline-flex items-center gap-1.5 pt-5 text-caption font-semibold text-ruby">
-      {children} <ArrowRight size={16} weight="bold" />
+      {children}{" "}
+      <ArrowRight
+        size={16}
+        weight="bold"
+        className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1.5"
+      />
     </span>
   );
 }

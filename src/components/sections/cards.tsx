@@ -10,8 +10,8 @@ type HeadingLevel = "h2" | "h3";
 
 export function SolutionCard({ arm, as: H = "h3" }: { arm: ServiceArm; as?: HeadingLevel }) {
   return (
-    <Card accent={arm.accent} className="h-full transition-shadow hover:shadow-[var(--shadow-card-hover)]">
-      <FeatureIcon name={arm.icon} size={44} className="text-ruby" />
+    <Card accent={arm.accent} tilt className="h-full">
+      <FeatureIcon name={arm.icon} size={44} className="text-ruby transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-110" />
       <H className="mt-5 text-h3 leading-snug font-semibold text-obsidian">
         <CardLink href={arm.href}>{arm.shortName}</CardLink>
       </H>
@@ -24,7 +24,7 @@ export function SolutionCard({ arm, as: H = "h3" }: { arm: ServiceArm; as?: Head
 export function CaseStudyCard({ study, as: H = "h3" }: { study: CaseStudy; as?: HeadingLevel }) {
   const outcome = study.outcomes[0];
   return (
-    <Card className="h-full transition-shadow hover:shadow-[var(--shadow-card-hover)]">
+    <Card className="h-full">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-mist px-3 py-1 text-caption font-medium text-charcoal">
           {getIndustryName(study.industry)}
@@ -47,7 +47,7 @@ export function CaseStudyCard({ study, as: H = "h3" }: { study: CaseStudy; as?: 
 
 export function ArticleCard({ article, as: H = "h3" }: { article: Article; as?: HeadingLevel }) {
   return (
-    <Card className="h-full transition-shadow hover:shadow-[var(--shadow-card-hover)]">
+    <Card className="h-full">
       <div className="flex flex-wrap items-center gap-2 text-caption text-steel">
         <span className="font-semibold text-ruby">{article.category}</span>
         <span aria-hidden="true">·</span>
@@ -65,8 +65,8 @@ export function ArticleCard({ article, as: H = "h3" }: { article: Article; as?: 
 
 export function IndustryCard({ industry, as: H = "h3" }: { industry: Industry; as?: HeadingLevel }) {
   return (
-    <Card className="h-full transition-shadow hover:shadow-[var(--shadow-card-hover)]">
-      <FeatureIcon name={industry.icon} size={40} className="text-ruby" />
+    <Card tilt className="h-full">
+      <FeatureIcon name={industry.icon} size={40} className="text-ruby transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:scale-110" />
       <H className="mt-4 text-h3 font-semibold text-obsidian">
         <CardLink href={`/industries/${industry.slug}`}>{industry.name}</CardLink>
       </H>
@@ -78,7 +78,7 @@ export function IndustryCard({ industry, as: H = "h3" }: { industry: Industry; a
 
 export function CourseCard({ course, as: H = "h3" }: { course: Course; as?: HeadingLevel }) {
   return (
-    <Card className="h-full transition-shadow hover:shadow-[var(--shadow-card-hover)]">
+    <Card className="h-full">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-mist px-3 py-1 text-caption font-medium text-charcoal">{course.category}</span>
         {course.status === "placeholder" ? <PlaceholderTag /> : null}
@@ -104,7 +104,7 @@ export function CourseCard({ course, as: H = "h3" }: { course: Course; as?: Head
 
 export function JobCard({ job, as: H = "h3" }: { job: Job; as?: HeadingLevel }) {
   return (
-    <Card className="h-full transition-shadow hover:shadow-[var(--shadow-card-hover)]">
+    <Card className="h-full">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-mist px-3 py-1 text-caption font-medium text-charcoal">{job.department}</span>
         {job.status === "placeholder" ? <PlaceholderTag /> : null}

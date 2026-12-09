@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { SplitWords } from "@/components/motion/text";
 
 type Tone = "pearl" | "mist" | "white" | "obsidian" | "deep-ruby";
 
@@ -48,11 +49,13 @@ export function SectionHeading({
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {overline ? (
         <p
+          data-reveal="fade"
           className={cn(
-            "mb-3 text-overline font-semibold tracking-[0.12em] uppercase",
+            "mb-3 inline-flex items-center gap-3 text-overline font-semibold tracking-[0.12em] uppercase",
             dark ? "text-champagne" : "text-ruby",
           )}
         >
+          <span aria-hidden="true" className={cn("h-px w-8", dark ? "bg-champagne/70" : "bg-ruby/70")} />
           {overline}
         </p>
       ) : null}
@@ -64,10 +67,12 @@ export function SectionHeading({
           dark ? "text-pearl" : "text-obsidian",
         )}
       >
-        {title}
+        <SplitWords>{title}</SplitWords>
       </As>
       {intro ? (
-        <div className={cn("mt-4 text-lead", dark ? "text-pearl/85" : "text-steel")}>{intro}</div>
+        <div data-reveal className={cn("mt-4 text-lead", dark ? "text-pearl/85" : "text-steel")} style={{ "--d": 2 } as React.CSSProperties}>
+          {intro}
+        </div>
       ) : null}
     </div>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
@@ -11,16 +12,19 @@ import { cn } from "@/lib/utils";
  * - onDark / onDarkOutline: for Obsidian and Deep Ruby surfaces, where Polished Ruby is not allowed.
  */
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] font-sans text-button font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:shrink-0",
+  "btn-fx inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] font-sans text-button font-semibold disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-ruby text-white hover:bg-deep-ruby active:bg-deep-ruby",
+        // The hover colour is a fill that slides up (.btn-fx in globals.css); --btn-fill sets it.
+        primary:
+          "bg-ruby text-white [--btn-fill:var(--color-deep-ruby)] hover:shadow-[0_14px_30px_-12px_rgb(196_30_58/0.6)]",
         secondary:
-          "border-[1.5px] border-ruby bg-transparent text-ruby hover:bg-ruby hover:text-white active:bg-deep-ruby",
-        ghost: "text-ruby underline-offset-4 hover:underline",
-        onDark: "bg-pearl text-deep-ruby hover:bg-champagne active:bg-champagne",
-        onDarkOutline: "border-[1.5px] border-pearl text-pearl hover:bg-pearl hover:text-deep-ruby",
+          "border-[1.5px] border-ruby bg-transparent text-ruby [--btn-fill:var(--color-ruby)] hover:text-white focus-visible:text-white",
+        ghost: "btn-ghost text-ruby [--btn-fill:transparent]",
+        onDark: "bg-pearl text-deep-ruby [--btn-fill:var(--color-champagne)] hover:shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)]",
+        onDarkOutline:
+          "border-[1.5px] border-pearl text-pearl [--btn-fill:var(--color-pearl)] hover:text-deep-ruby focus-visible:text-deep-ruby",
       },
       size: {
         md: "min-h-12 px-7 py-4",
@@ -43,17 +47,20 @@ export function Button({
   return <button className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }
 
+/** Link styled as a button. `arrow` adds an arrow that turns on hover. */
 export function ButtonLink({
   className,
   variant,
   size,
   href,
+  arrow = false,
   children,
   ...props
-}: React.ComponentProps<typeof Link> & Variants) {
+}: React.ComponentProps<typeof Link> & Variants & { arrow?: boolean }) {
   return (
     <Link href={href} className={cn(buttonVariants({ variant, size }), className)} {...props}>
-      {children}
+      {variant === "ghost" ? <span>{children}</span> : children}
+      {arrow ? <ArrowRight size={16} weight="bold" aria-hidden="true" data-arrow="" /> : null}
     </Link>
   );
 }

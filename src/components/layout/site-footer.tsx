@@ -13,7 +13,7 @@ async function CopyrightYear() {
   return <>{new Date().getFullYear()}</>;
 }
 
-const footerLink = "text-caption text-pearl/80 transition-colors hover:text-white hover:underline underline-offset-4";
+const footerLink = "link-fx text-caption text-pearl/80 transition-colors hover:text-white";
 
 /** Obsidian footer (Build Prompt §3 "Footer", PRD §2.3). */
 export function SiteFooter() {
@@ -84,6 +84,17 @@ export function SiteFooter() {
             <LeadForm formId="newsletter" compact />
           </div>
         </div>
+      </div>
+
+      {/* Brand line from the Brand Guideline (p2): "built on precision, trust, and long-term impact". */}
+      <div aria-hidden="true" className="container-page overflow-hidden pb-6">
+        <p
+          data-reveal
+          className="font-display text-[clamp(2.75rem,7.2vw,6.75rem)] leading-[0.95] tracking-[-0.02em] select-none lg:whitespace-nowrap"
+        >
+          <span className="text-outline">Precision. Trust. </span>
+          <span className="text-rose-facet italic">Impact.</span>
+        </p>
       </div>
 
       <div className="border-t border-pearl/15">

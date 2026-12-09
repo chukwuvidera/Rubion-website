@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { SiteHeader, SkipLink } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ConsentAndAnalytics } from "@/components/analytics/consent-and-analytics";
+import { MotionController } from "@/components/motion/motion-controller";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -15,9 +16,11 @@ const dmSans = localFont({
   display: "swap",
 });
 const dmSerif = localFont({
-  src: "./fonts/dm-serif-display-latin-400-normal.woff2",
+  src: [
+    { path: "./fonts/dm-serif-display-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/dm-serif-display-latin-400-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-dm-serif",
-  weight: "400",
   display: "swap",
 });
 const jetbrains = localFont({
@@ -47,7 +50,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-NG" className={`${dmSans.variable} ${dmSerif.variable} ${jetbrains.variable}`}>
+    <html
+      lang="en-NG"
+      className={`${dmSans.variable} ${dmSerif.variable} ${jetbrains.variable}`}
+      // The motion controller adds classes to <html> after hydration.
+      suppressHydrationWarning
+    >
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
         <SiteHeader />
@@ -56,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <SiteFooter />
         <ConsentAndAnalytics />
+        <MotionController />
       </body>
     </html>
   );

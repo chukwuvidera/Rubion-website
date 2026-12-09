@@ -65,7 +65,7 @@ export default function AboutPage() {
       <Section tone="obsidian" aria-labelledby="vision-title">
         <SectionHeading id="vision-title" dark overline="Our vision" title={site.vision} className="max-w-4xl [&_h2]:text-h2" />
         <h3 className="mt-16 text-overline font-semibold tracking-[0.12em] text-champagne uppercase">Our values</h3>
-        <ul className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+        <ul data-stagger className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
           {site.values.map((v) => (
             <li key={v.name}>
               <FeatureIcon name={v.icon} size={36} className="text-rose-facet" />
@@ -79,7 +79,7 @@ export default function AboutPage() {
       {/* Leadership */}
       <Section aria-labelledby="leadership-title">
         <SectionHeading id="leadership-title" overline="Leadership" title="The people behind Rubion" />
-        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {team.map((m) => (
             <li key={m.name} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
               {m.photo ? (
@@ -105,7 +105,7 @@ export default function AboutPage() {
       {certifications.length || awards.length ? (
         <Section tone="mist" aria-labelledby="certs-title">
           <SectionHeading id="certs-title" overline="Credentials" title="Certifications and recognition" />
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <ul data-stagger className="mt-10 grid gap-4 md:grid-cols-3">
             {[...certifications, ...awards].map((c) => (
               <li key={c.name} className="rounded-[var(--radius-card)] bg-white p-5 shadow-[var(--shadow-card)]">
                 <p className="font-semibold text-charcoal">{c.name}</p>

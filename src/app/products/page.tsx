@@ -31,7 +31,7 @@ export default function ProductsPage() {
       {list.length ? (
         <Section aria-labelledby="products-list-title">
           <SectionHeading id="products-list-title" title="Platforms in development" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {list.map((p) => (
               <li key={p.slug}>
                 <Card className="h-full">

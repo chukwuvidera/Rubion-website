@@ -74,7 +74,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         }
         aside={
           <div className="hidden justify-center lg:flex">
-            <span className="flex size-44 items-center justify-center rounded-full bg-white shadow-[var(--shadow-card)]">
+            <span className="bob flex size-44 items-center justify-center rounded-full bg-white shadow-[var(--shadow-card-hover)] ring-8 ring-white/60">
               <FeatureIcon name={arm.icon} size={88} className="text-ruby" />
             </span>
           </div>
@@ -100,7 +100,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
                 </h2>
                 {arm.subServices.status === "placeholder" ? <PlaceholderTag>To confirm</PlaceholderTag> : null}
               </div>
-              <ul className="mt-5 space-y-3">
+              <ul data-stagger className="mt-5 space-y-3">
                 {arm.subServices.items.map((item) => (
                   <li key={item} className="flex gap-3 text-charcoal">
                     <CheckCircle size={22} weight="duotone" aria-hidden="true" className="mt-0.5 shrink-0 text-ruby" />
@@ -116,11 +116,11 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       {/* Methodology */}
       <Section tone="mist" aria-labelledby="method-title">
         <SectionHeading id="method-title" overline="How we work" title="A clear, staged delivery method" />
-        <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol data-stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {arm.methodology.steps.map((step, i) => (
-            <li key={step.title} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
-              <span className="font-mono text-caption font-medium text-ruby">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 text-h3 font-semibold text-obsidian">{step.title}</h3>
+            <li key={step.title} data-spotlight="" className="relative rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+              <span className="font-display text-[2.75rem] leading-none text-ruby italic">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 text-h3 font-semibold text-obsidian">{step.title}</h3>
               <p className="mt-2 text-steel">{step.text}</p>
             </li>
           ))}
@@ -128,7 +128,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         {arm.engagementModels.length ? (
           <div className="mt-14">
             <h3 className="text-h3 font-semibold text-obsidian">Engagement models</h3>
-            <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            <ul data-stagger className="mt-5 grid gap-4 md:grid-cols-3">
               {arm.engagementModels.map((m) => (
                 <li key={m} className="border-l-[3px] border-ruby pl-4">
                   <p className="font-semibold text-charcoal">{engagementModelInfo[m].name}</p>
@@ -144,7 +144,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       {studies.length || insight ? (
         <Section aria-labelledby="proof-title">
           <SectionHeading id="proof-title" overline="Proof" title="Related work and insight" />
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
+          <ul data-stagger className="mt-12 grid gap-6 md:grid-cols-3">
             {studies.map((c) => (
               <li key={c.slug}>
                 <CaseStudyCard study={c} />
@@ -162,7 +162,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       {/* Related industries + services */}
       <Section tone="mist" aria-labelledby="related-title">
         <SectionHeading id="related-title" overline="Related" title="Industries we serve with this offering" />
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="mt-12 grid gap-6 md:grid-cols-3">
           {industries.map((industry) => (
             <li key={industry.slug}>
               <IndustryCard industry={industry} />
@@ -171,7 +171,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         </ul>
         <nav aria-label="Other services" className="mt-12">
           <h3 className="text-h3 font-semibold text-obsidian">Other services</h3>
-          <ul className="mt-4 flex flex-wrap gap-3">
+          <ul data-stagger className="mt-4 flex flex-wrap gap-3">
             {related.map((s) => (
               <li key={s.slug}>
                 <Link

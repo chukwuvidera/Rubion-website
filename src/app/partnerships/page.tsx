@@ -61,7 +61,7 @@ export default function PartnershipsPage() {
 
       <Section aria-labelledby="models-title">
         <SectionHeading id="models-title" overline="Partnership models" title="Ways to partner with Rubion" />
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+        <ul data-stagger className="mt-10 grid gap-6 sm:grid-cols-2">
           {models.map((m) => (
             <li key={m.title} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
               <FeatureIcon name={m.icon} size={36} className="text-ruby" />
@@ -74,11 +74,11 @@ export default function PartnershipsPage() {
 
       <Section tone="mist" aria-labelledby="process-title">
         <SectionHeading id="process-title" overline="Process" title="How it works" />
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+        <ol data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
-            <li key={s.title} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
-              <span className="font-mono text-caption font-medium text-ruby">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-2 text-h3 font-semibold text-obsidian">{s.title}</h3>
+            <li key={s.title} data-spotlight="" className="relative rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+              <span className="font-display text-[2.75rem] leading-none text-ruby italic">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 text-h3 font-semibold text-obsidian">{s.title}</h3>
               <p className="mt-2 text-steel">{s.text}</p>
             </li>
           ))}
@@ -88,7 +88,7 @@ export default function PartnershipsPage() {
       {list.length ? (
         <Section aria-labelledby="partners-title">
           <SectionHeading id="partners-title" overline="Our partners" title="Technology partners" />
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul data-stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {list.map((p) => (
               <li key={p.name} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
                 {p.logo ? <Image src={p.logo} alt={p.name} width={160} height={64} /> : <p className="font-semibold">{p.name}</p>}
