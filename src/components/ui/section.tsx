@@ -1,0 +1,74 @@
+import { cn } from "@/lib/utils";
+
+type Tone = "pearl" | "mist" | "white" | "obsidian" | "deep-ruby";
+
+const toneClass: Record<Tone, string> = {
+  pearl: "bg-pearl",
+  mist: "bg-mist",
+  white: "bg-white",
+  obsidian: "bg-obsidian surface-dark",
+  "deep-ruby": "bg-deep-ruby surface-dark",
+};
+
+export function Section({
+  tone = "pearl",
+  className,
+  innerClassName,
+  children,
+  ...props
+}: React.HTMLAttributes<HTMLElement> & { tone?: Tone; innerClassName?: string }) {
+  return (
+    <section className={cn("py-16 sm:py-20 lg:py-24", toneClass[tone], className)} {...props}>
+      <div className={cn("container-page", innerClassName)}>{children}</div>
+    </section>
+  );
+}
+
+/** Optional overline, H2 and short supporting copy (Build Prompt §7). */
+export function SectionHeading({
+  overline,
+  title,
+  intro,
+  id,
+  align = "left",
+  dark = false,
+  className,
+  as: As = "h2",
+}: {
+  overline?: string;
+  title: React.ReactNode;
+  intro?: React.ReactNode;
+  id?: string;
+  align?: "left" | "center";
+  dark?: boolean;
+  className?: string;
+  as?: "h1" | "h2";
+}) {
+  return (
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
+      {overline ? (
+        <p
+          className={cn(
+            "mb-3 text-overline font-semibold tracking-[0.12em] uppercase",
+            dark ? "text-champagne" : "text-ruby",
+          )}
+        >
+          {overline}
+        </p>
+      ) : null}
+      <As
+        id={id}
+        className={cn(
+          "font-display",
+          As === "h1" ? "text-h1" : "text-h2",
+          dark ? "text-pearl" : "text-obsidian",
+        )}
+      >
+        {title}
+      </As>
+      {intro ? (
+        <div className={cn("mt-4 text-lead", dark ? "text-pearl/85" : "text-steel")}>{intro}</div>
+      ) : null}
+    </div>
+  );
+}

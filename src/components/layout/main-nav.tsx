@@ -1,0 +1,222 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { CaretDown, List, X } from "@phosphor-icons/react";
+import { companyMenu, primaryNav, solutionsMenu, type NavLink } from "@/content/navigation";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Desktop navigation with disclosure-pattern dropdowns (keyboard and screen-reader accessible). */
+export function DesktopNav() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState<null | "solutions" | "company">(null);
+  const navRef = useRef<HTMLElement>(null);
+  const baseId = useId();
+
+  // Close on route change (state adjusted during render, as React recommends).
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(null);
+  }
+
+  // Close on outside click and Escape (returning focus to the trigger).
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpen(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        const trigger = document.getElementById(`${baseId}-${open}-trigger`);
+        setOpen(null);
+        trigger?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open, baseId]);
+
+  const linkClass = (active: boolean) =>
+    cn(
+      "relative inline-flex min-h-11 items-center gap-1 px-1 text-button font-medium text-pearl/90 transition-colors hover:text-white",
+      "after:absolute after:inset-x-1 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-pearl after:transition-opacity",
+      active ? "text-white after:opacity-100" : "after:opacity-0 hover:after:opacity-60",
+    );
+
+  return (
+    <nav ref={navRef} aria-label="Main" className="hidden xl:block">
+      <ul className="flex items-center gap-6">
+        {primaryNav.map((item) => {
+          if ("href" in item) {
+            const active = isActive(pathname, item.href);
+            return (
+              <li key={item.label}>
+                <Link href={item.href} className={linkClass(active)} aria-current={active ? "page" : undefined}>
+                  {item.label}
+                </Link>
+              </li>
+            );
+          }
+          const links = item.menu === "solutions" ? solutionsMenu : companyMenu;
+          const expanded = open === item.menu;
+          const active =
+            item.menu === "solutions"
+              ? pathname.startsWith("/solutions")
+              : links.some((l) => isActive(pathname, l.href));
+          const panelId = `${baseId}-${item.menu}-panel`;
+          return (
+            <li key={item.label} className="relative">
+              <button
+                type="button"
+                id={`${baseId}-${item.menu}-trigger`}
+                aria-expanded={expanded}
+                aria-controls={panelId}
+                onClick={() => setOpen(expanded ? null : item.menu)}
+                className={linkClass(active)}
+              >
+                {item.label}
+                <CaretDown
+                  size={14}
+                  weight="bold"
+                  aria-hidden="true"
+                  className={cn("transition-transform", expanded && "rotate-180")}
+                />
+              </button>
+              <div
+                id={panelId}
+                hidden={!expanded}
+                className={cn(
+                  "absolute top-full z-50 mt-3 rounded-[var(--radius-card)] bg-white p-3 text-charcoal shadow-[var(--shadow-card-hover)]",
+                  item.menu === "solutions" ? "-left-6 w-[44rem]" : "-right-4 w-80",
+                )}
+              >
+                <ul className={cn("grid gap-1", item.menu === "solutions" && "grid-cols-2")}>
+                  {links.map((l) => (
+                    <MenuLink key={l.href} link={l} active={isActive(pathname, l.href)} />
+                  ))}
+                </ul>
+                {item.menu === "solutions" ? (
+                  <div className="mt-2 border-t border-mist px-3 pt-3">
+                    <Link href="/solutions" className="text-caption font-semibold text-ruby hover:underline">
+                      View all solutions
+                    </Link>
+                  </div>
+                ) : null}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+function MenuLink({ link, active }: { link: NavLink; active: boolean }) {
+  return (
+    <li>
+      <Link
+        href={link.href}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "block rounded-md px-3 py-2.5 transition-colors hover:bg-pearl",
+          active && "bg-pearl",
+        )}
+      >
+        <span className="block text-button font-semibold text-obsidian">{link.label}</span>
+        {link.description ? (
+          <span className="mt-0.5 block text-caption leading-snug text-steel">{link.description}</span>
+        ) : null}
+      </Link>
+    </li>
+  );
+}
+
+/** Mobile/tablet navigation: slide-in drawer built on Radix Dialog (focus trap, Escape, scroll lock). */
+export function MobileNav() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
+
+  const groups: { heading: string; links: NavLink[] }[] = [
+    { heading: "Solutions", links: [{ label: "All solutions", href: "/solutions" }, ...solutionsMenu] },
+    {
+      heading: "Explore",
+      links: primaryNav.filter((i): i is NavLink => "href" in i),
+    },
+    { heading: "Company", links: [...companyMenu, { label: "Contact", href: "/contact" }] },
+  ];
+
+  return (
+    <Dialog.Root open={open} onOpenChange={setOpen}>
+      <Dialog.Trigger asChild>
+        <button
+          type="button"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-pearl hover:bg-white/10 xl:hidden"
+        >
+          <List size={26} aria-hidden="true" />
+          <span className="sr-only">Open menu</span>
+        </button>
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-obsidian/60" />
+        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-pearl shadow-[var(--shadow-card-hover)] focus:outline-none">
+          <div className="flex h-[var(--header-height)] items-center justify-between bg-deep-ruby px-4 surface-dark">
+            <Dialog.Title className="text-button font-semibold text-pearl">Menu</Dialog.Title>
+            <Dialog.Description className="sr-only">Site navigation</Dialog.Description>
+            <Dialog.Close className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-pearl hover:bg-white/10">
+              <X size={24} aria-hidden="true" />
+              <span className="sr-only">Close menu</span>
+            </Dialog.Close>
+          </div>
+          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-4 py-6">
+            {groups.map((g) => (
+              <div key={g.heading} className="mb-6">
+                <p className="mb-2 px-3 text-overline font-semibold tracking-[0.12em] text-ruby uppercase">{g.heading}</p>
+                <ul>
+                  {g.links.map((l) => {
+                    const active = isActive(pathname, l.href);
+                    return (
+                      <li key={`${g.heading}-${l.href}`}>
+                        <Link
+                          href={l.href}
+                          aria-current={active ? "page" : undefined}
+                          className={cn(
+                            "flex min-h-11 items-center rounded-md px-3 text-body font-medium text-obsidian hover:bg-mist",
+                            active && "bg-mist font-semibold",
+                          )}
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </nav>
+          <div className="border-t border-mist p-4">
+            <Link href="/contact" className={cn(buttonVariants({ variant: "primary" }), "w-full")}>
+              Contact us
+            </Link>
+          </div>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}

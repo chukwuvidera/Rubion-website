@@ -1,0 +1,51 @@
+import { expect, test } from "@playwright/test";
+
+// Store a cookie choice up front so the banner does not cover the forms.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("rubion-consent", "denied"));
+});
+
+test.describe("consulting inquiry form", () => {
+  test("shows accessible errors when required fields are empty", async ({ page }) => {
+    await page.goto("/contact");
+    const form = page.locator("#consulting");
+    await form.getByRole("button", { name: "Send inquiry" }).click();
+    const name = form.getByLabel(/Full name/);
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    await expect(name).toBeFocused();
+    await expect(form.getByText("This field is required.").first()).toBeVisible();
+    await expect(form.getByText(/Please confirm you agree/)).toBeVisible();
+  });
+
+  test("submits and shows a confirmation", async ({ page }) => {
+    await page.goto("/solutions/cybersecurity-cloud");
+    const form = page.locator("#inquiry");
+    await expect(form.getByLabel(/Service of interest/)).toHaveValue("Cybersecurity & Cloud Infrastructure");
+    await form.getByLabel(/Full name/).fill("Test Person");
+    await form.getByLabel(/Job title/).fill("IT Manager");
+    await form.getByLabel(/Organisation/).fill("Example Organisation");
+    await form.getByLabel(/Work email/).fill("test@example.com");
+    await form.getByLabel(/Phone/).fill("+234 800 000 0000");
+    await form.getByLabel(/Project timeline/).selectOption("Within 3 months");
+    await form.getByLabel(/How can we help/).fill("We would like to review our cloud security posture.");
+    await form.getByRole("checkbox").check();
+    await page.waitForTimeout(2600); // the server rejects submissions completed in under 2.5 s
+    await form.getByRole("button", { name: "Send inquiry" }).click();
+    await expect(form.getByRole("heading", { name: /your inquiry has been sent/ })).toBeFocused();
+  });
+});
+
+test("newsletter rejects an invalid email", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer");
+  await footer.getByLabel(/^Email/).fill("not-an-email");
+  await footer.getByRole("button", { name: "Subscribe" }).click();
+  await expect(footer.getByText(/Enter a valid email address/)).toBeVisible();
+});
+
+test("case study filters narrow the list", async ({ page }) => {
+  await page.goto("/case-studies");
+  await expect(page.getByRole("status").filter({ hasText: "Showing" })).toContainText("Showing 3 case studies");
+  await page.getByLabel("Industry").selectOption({ label: "Education" });
+  await expect(page.getByRole("status").filter({ hasText: "Showing" })).toContainText("Showing 1 case study of 3");
+});

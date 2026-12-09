@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/*
+ * Rubion design tokens — see docs/SOURCE_OF_TRUTH.md §4–5.
+ * Colour values follow the Rubion Brand Guideline (p9) where it defines them,
+ * and the Brand Identity System for the remaining neutrals and accents.
+ * The default Tailwind palette is removed so only approved colours can be used.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Primary (Brand Guideline p9) */
+  --color-obsidian: #1a0a0c;
+  --color-deep-ruby: #6c0d19;
+  --color-ruby: #c41e3a; /* Polished Ruby — primary CTA */
+  --color-rose-facet: #ea3e57;
+  --color-pearl: #fff9f7; /* Pearl White — page background */
+
+  /* Brand Identity System */
+  --color-rich-crimson: #9b1b28;
+  --color-rose-gold: #c9847a; /* decorative only — 2.85:1 on Pearl */
+  --color-champagne: #f2d4c8;
+  --color-charcoal: #1c1c1e;
+  --color-steel: #4a4a4a;
+  --color-mist: #f0eeee;
+
+  /* Secondary, requested by the owner — use sparingly for technical/product callouts */
+  --color-midnight: #1a1a2e;
+
+  /* Functional states (not brand accents) */
+  --color-success: #1e6b3a;
+  --color-success-bg: #e8f3ec;
+  --color-error: #b3261e;
+  --color-error-bg: #fbeaea;
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale (Build Prompt §7) */
+  --text-display: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-h1: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);
+  --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem);
+  --text-h2--line-height: 1.2;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.3;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1.2;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.5;
+  --text-overline: 0.8125rem;
+  --text-overline--line-height: 1.4;
+
+  --radius-card: 8px;
+  --radius-button: 6px;
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card-hover: 0 6px 20px rgba(26, 10, 12, 0.12);
+}
+
+/* Page margins per breakpoint (Build Prompt §9) */
+:root {
+  --page-margin: 16px;
+  --focus-ring: var(--color-ruby);
+  --header-height: 72px;
+}
+@media (min-width: 640px) {
+  :root {
+    --page-margin: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-margin: 48px;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --page-margin: 80px;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: calc(1280px + 2 * var(--page-margin));
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+@utility surface-dark {
+  --focus-ring: var(--color-pearl);
+  color: var(--color-pearl);
+}
+
+@utility prose-rubion {
+  & > * + * {
+    margin-top: 1rem;
+  }
+  & h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    color: var(--color-obsidian);
+    margin-top: 2.5rem;
+  }
+  & h3 {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    margin-top: 2rem;
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & li + li {
+    margin-top: 0.5rem;
+  }
+  & a {
+    color: var(--color-ruby);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+  body {
+    background: var(--color-pearl);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-obsidian);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
