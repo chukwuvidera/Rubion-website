@@ -12,6 +12,7 @@ import { courseCategories, courses, workshops } from "@/content/collections";
 import { visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "ICT Training & Capacity Building",
@@ -35,13 +36,14 @@ export default function TrainingPage() {
     <>
       <PageHero
         crumbs={[{ name: "Training", path: "/training" }]}
+        image={photos.hill}
         overline="Training & capacity building"
         title="Practical ICT training for people and institutions"
         intro="From individual professionals to whole departments, Rubion helps people build the skills to use, secure and improve the technology they depend on."
         actions={
           <>
-            <ButtonLink href="#register">Register for a Programme</ButtonLink>
-            <ButtonLink href="#corporate" variant="secondary">
+            <ButtonLink href="#register" variant="onDark" arrow>Register for a Programme</ButtonLink>
+            <ButtonLink href="#corporate" variant="onDarkOutline">
               Corporate training
             </ButtonLink>
           </>
@@ -50,7 +52,7 @@ export default function TrainingPage() {
 
       <Section aria-labelledby="who-title">
         <SectionHeading id="who-title" overline="Who it’s for" title="Training for every stage of capability" />
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
           {audiences.map((a) => (
             <li key={a.title} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
               <FeatureIcon name={a.icon} size={36} className="text-ruby" />
@@ -74,7 +76,7 @@ export default function TrainingPage() {
       <Section aria-labelledby="calendar-title">
         <SectionHeading id="calendar-title" overline="Calendar" title="Upcoming workshops" />
         {upcoming.length ? (
-          <ul className="mt-10 divide-y divide-mist rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)]">
+          <ul data-stagger className="mt-10 divide-y divide-mist rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)]">
             {upcoming.map((w) => (
               <li key={`${w.title}-${w.date}`} className="flex flex-wrap items-center gap-4 p-5">
                 <CalendarBlank size={24} aria-hidden="true" className="text-ruby" />

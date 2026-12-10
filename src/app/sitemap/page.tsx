@@ -23,7 +23,7 @@ export default function SitemapPage() {
               <h2 id={`sm-${g.heading}`} className="text-h3 font-semibold text-obsidian">
                 {g.heading}
               </h2>
-              <ul className="mt-4 space-y-2">
+              <ul data-stagger className="mt-4 space-y-2">
                 {g.links.map((l) => (
                   <li key={l.path}>
                     <Link href={l.path} className="text-charcoal underline-offset-4 hover:text-ruby hover:underline">

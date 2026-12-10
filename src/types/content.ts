@@ -152,7 +152,8 @@ export interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  photo?: string;
+  /** Key in src/content/images.ts */
+  photo?: import("@/content/images").PhotoName;
   linkedin?: string;
   status: ContentStatus;
 }

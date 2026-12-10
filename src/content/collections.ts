@@ -175,8 +175,10 @@ export const benefits: string[] = [];
 export const team: TeamMember[] = [
   {
     name: site.founder.name,
-    role: site.founder.role,
-    bio: "[Short biography (3–5 lines), to be supplied and approved by Rubion.]",
+    /** Role, bio and portrait from the owner's Figma file (About page, Dec 2026). Not yet confirmed: keep the placeholder status until approved. */
+    role: "Founder & Chief Executive",
+    bio: "Praise has spent over a decade at the intersection of enterprise technology and organisational transformation across West Africa. Before founding Rubion, he led infrastructure programmes for multinational corporations and advised public sector bodies on digital strategy.",
+    photo: "founder",
     status: "placeholder",
   },
 ];

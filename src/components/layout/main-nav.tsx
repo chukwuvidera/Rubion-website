@@ -51,8 +51,10 @@ export function DesktopNav() {
   const linkClass = (active: boolean) =>
     cn(
       "relative inline-flex min-h-11 items-center gap-1 px-1 text-button font-medium text-pearl/90 transition-colors hover:text-white",
-      "after:absolute after:inset-x-1 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-pearl after:transition-opacity",
-      active ? "text-white after:opacity-100" : "after:opacity-0 hover:after:opacity-60",
+      "after:absolute after:inset-x-1 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-pearl after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)]",
+      active
+        ? "text-white after:origin-left after:scale-x-100"
+        : "after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100",
     );
 
   return (
@@ -98,7 +100,7 @@ export function DesktopNav() {
                 id={panelId}
                 hidden={!expanded}
                 className={cn(
-                  "absolute top-full z-50 mt-3 rounded-[var(--radius-card)] bg-white p-3 text-charcoal shadow-[var(--shadow-card-hover)]",
+                  "menu-pop absolute top-full z-50 mt-3 rounded-[var(--radius-card)] bg-white p-3 text-charcoal shadow-[var(--shadow-card-hover)]",
                   item.menu === "solutions" ? "-left-6 w-[44rem]" : "-right-4 w-80",
                 )}
               >
@@ -130,11 +132,13 @@ function MenuLink({ link, active }: { link: NavLink; active: boolean }) {
         href={link.href}
         aria-current={active ? "page" : undefined}
         className={cn(
-          "block rounded-md px-3 py-2.5 transition-colors hover:bg-pearl",
+          "group block rounded-md px-3 py-2.5 transition-colors hover:bg-pearl",
           active && "bg-pearl",
         )}
       >
-        <span className="block text-button font-semibold text-obsidian">{link.label}</span>
+        <span className="block text-button font-semibold text-obsidian transition-[color,translate] duration-300 group-hover:translate-x-1 group-hover:text-ruby">
+          {link.label}
+        </span>
         {link.description ? (
           <span className="mt-0.5 block text-caption leading-snug text-steel">{link.description}</span>
         ) : null}
@@ -174,8 +178,8 @@ export function MobileNav() {
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-obsidian/60" />
-        <Dialog.Content className="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-pearl shadow-[var(--shadow-card-hover)] focus:outline-none">
+        <Dialog.Overlay className="overlay-fade fixed inset-0 z-50 bg-obsidian/60" />
+        <Dialog.Content className="drawer-slide fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-pearl shadow-[var(--shadow-card-hover)] focus:outline-none">
           <div className="flex h-[var(--header-height)] items-center justify-between bg-deep-ruby px-4 surface-dark">
             <Dialog.Title className="text-button font-semibold text-pearl">Menu</Dialog.Title>
             <Dialog.Description className="sr-only">Site navigation</Dialog.Description>

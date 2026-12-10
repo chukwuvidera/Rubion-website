@@ -14,7 +14,7 @@ Rubion Technologies Ltd is a Nigerian full-spectrum ICT company. This repository
   - Email: info@rubion.ng
   - Domain: rubion.ng
 - No CRM, CMS or email vendor is hard-coded. Integrations go through `src/lib/integrations/*` and are switched on by env vars.
-- Keep it simple, Trukkas-style: one idea per section. No blobs, floating fragments, glassmorphism, neon or stock clichés.
+- Design direction: dramatic and interactive, in the spirit of cqubedigital.com (owner, 2026-12-09), expressed through Rubion's gem, ruby palette and serif display type. Never copy their text, layouts or artwork. The owner's Figma file (Homepage, About us, Services frames) is the visual reference for page layouts and the source of `src/assets/images` (2026-12-10); its numbers, logos and founder details stay placeholders until confirmed. Motion rules are in SOURCE_OF_TRUTH §3a: content visible without JS, honour reduced motion, animate transform and opacity only.
 
 ## Brand
 - **Colours** follow the Brand Guideline (`src/app/globals.css`):

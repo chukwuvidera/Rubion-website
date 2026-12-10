@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 /** Sticky Deep Ruby top bar with white text (Build Prompt §7). */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 bg-deep-ruby surface-dark">
+    <header data-header className="sticky top-0 z-40 bg-deep-ruby surface-dark">
       <div className="container-page flex h-[var(--header-height)] items-center justify-between gap-6">
         <Link href="/" className="shrink-0 rounded-sm" aria-label="Rubion Technologies — home">
           <Image
@@ -20,7 +20,7 @@ export function SiteHeader() {
         </Link>
         <DesktopNav />
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" variant="onDark" size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href="/contact" variant="onDark" size="sm" className="hidden sm:inline-flex" data-magnetic="0.2">
             Contact us
           </ButtonLink>
           <MobileNav />

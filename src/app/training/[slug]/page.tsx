@@ -82,7 +82,7 @@ export default async function CoursePage({ params }: PageProps<"/training/[slug]
             </div>
             <div>
               <h2 className="font-display text-h2 text-obsidian">Curriculum</h2>
-              <ol className="mt-4 space-y-3">
+              <ol data-stagger className="mt-4 space-y-3">
                 {course.curriculum.map((m, i) => (
                   <li key={i} className="flex gap-4 rounded-[var(--radius-card)] bg-white p-4 shadow-[var(--shadow-card)]">
                     <span className="font-mono text-caption font-medium text-ruby">{String(i + 1).padStart(2, "0")}</span>

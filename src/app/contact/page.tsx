@@ -54,7 +54,7 @@ export default function ContactPage() {
         <h2 id="routes-title" className="text-h3 font-semibold text-obsidian">
           What would you like to discuss?
         </h2>
-        <ul className="mt-5 flex flex-wrap gap-3">
+        <ul data-stagger className="mt-5 flex flex-wrap gap-3">
           {routes.map((r) => (
             <li key={r.label}>
               <Link
@@ -89,7 +89,7 @@ export default function ContactPage() {
             <div className="sticky top-28 space-y-6">
               <div className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
                 <SectionHeading id="details-title" title="Contact details" className="[&_h2]:text-h3 [&_h2]:font-sans [&_h2]:font-semibold" />
-                <ul className="mt-5 space-y-4 text-charcoal">
+                <ul data-stagger className="mt-5 space-y-4 text-charcoal">
                   <li className="flex gap-3">
                     <Phone size={22} aria-hidden="true" className="shrink-0 text-ruby" />
                     <a href={site.contact.phoneHref} className="hover:text-ruby">

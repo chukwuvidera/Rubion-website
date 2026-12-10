@@ -7,6 +7,7 @@ import { FormSection } from "@/components/sections/form-section";
 import { products } from "@/content/collections";
 import { visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Products & Platforms",
@@ -23,6 +24,7 @@ export default function ProductsPage() {
     <>
       <PageHero
         crumbs={[{ name: "Products", path: "/products" }]}
+        image={photos.staircase}
         overline="Products & Platforms"
         title="Rubion platforms — more information coming soon"
         intro="Alongside our services, Rubion is building proprietary software platforms. Details of each platform will be published here as it becomes available."
@@ -31,7 +33,7 @@ export default function ProductsPage() {
       {list.length ? (
         <Section aria-labelledby="products-list-title">
           <SectionHeading id="products-list-title" title="Platforms in development" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {list.map((p) => (
               <li key={p.slug}>
                 <Card className="h-full">

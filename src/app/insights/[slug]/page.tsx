@@ -169,7 +169,7 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
       {related.length ? (
         <Section tone="mist" aria-labelledby="related-title">
           <SectionHeading id="related-title" title="Related insights" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
             {related.map((a) => (
               <li key={a.slug}>
                 <ArticleCard article={a} />

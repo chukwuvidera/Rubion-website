@@ -85,7 +85,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <Section tone="mist" aria-labelledby="features-title">
         <SectionHeading id="features-title" overline="Features" title="Key capabilities" />
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
           {product.features.map((f, i) => (
             <li key={i} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
               <h3 className="text-h3 font-semibold text-obsidian">{f.title}</h3>
@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           ))}
         </ul>
         <h3 className="mt-14 text-h3 font-semibold text-obsidian">Use cases</h3>
-        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+        <ul data-stagger className="mt-5 grid gap-4 md:grid-cols-3">
           {product.useCases.map((u, i) => (
             <li key={i} className="border-l-[3px] border-ruby pl-4">
               <p className="font-semibold text-charcoal">{u.title}</p>

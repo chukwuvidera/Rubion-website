@@ -6,6 +6,7 @@ import { IndustryCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { launchIndustries, laterIndustries } from "@/content/industries";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries We Serve",
@@ -19,13 +20,14 @@ export default function IndustriesPage() {
     <>
       <PageHero
         crumbs={[{ name: "Industries", path: "/industries" }]}
+        image={photos.townAerial}
         overline="Industries"
         title="Technology for sectors that carry real responsibility"
         intro="Every sector has its own regulations, risks and expectations. Rubion shapes each engagement around the context your organisation operates in."
       />
       <Section aria-labelledby="focus-title">
         <SectionHeading id="focus-title" title="Our focus sectors" />
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
           {launchIndustries.map((i) => (
             <li key={i.slug}>
               <IndustryCard industry={i} />
@@ -39,7 +41,7 @@ export default function IndustriesPage() {
           title="Sectors we are expanding into"
           intro="Sector pages for these industries will follow. In the meantime, contact us to discuss your requirements."
         />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {laterIndustries.map((i) => (
             <li
               key={i.slug}

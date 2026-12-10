@@ -65,7 +65,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         <h2 id="outcomes-title" className="sr-only">
           Outcomes
         </h2>
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {study.outcomes.map((o, i) => (
             <li key={i} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
               <p className="font-display text-h2 text-ruby">{o.value}</p>
@@ -121,7 +121,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       {more.length ? (
         <Section tone="mist" aria-labelledby="more-title">
           <SectionHeading id="more-title" title="More case studies" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <ul data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
             {more.map((c) => (
               <li key={c.slug}>
                 <CaseStudyCard study={c} />

@@ -11,6 +11,7 @@ import { benefits, jobs } from "@/content/collections";
 import { site } from "@/content/site";
 import { showPlaceholders, visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Careers at Rubion",
@@ -26,15 +27,16 @@ export default function CareersPage() {
     <>
       <PageHero
         crumbs={[{ name: "Careers", path: "/careers" }]}
+        image={photos.parkPath}
         overline="Careers"
         title="Do meaningful work on technology that matters"
         intro="Rubion brings together people who care about doing technology properly — for organisations that rely on it every day."
-        actions={<ButtonLink href="#listings">View Open Roles</ButtonLink>}
+        actions={<ButtonLink href="#listings" variant="onDark" arrow>View Open Roles</ButtonLink>}
       />
 
       <Section aria-labelledby="culture-title">
         <SectionHeading id="culture-title" overline="Our culture" title="What we value" />
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <ul data-stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {site.values.map((v) => (
             <li key={v.name} className="rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)]">
               <FeatureIcon name={v.icon} size={32} className="text-ruby" />
@@ -46,7 +48,7 @@ export default function CareersPage() {
         {benefits.length ? (
           <div className="mt-14">
             <h3 className="text-h3 font-semibold text-obsidian">Benefits</h3>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-stagger className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {benefits.map((b) => (
                 <li key={b} className="text-charcoal">
                   {b}

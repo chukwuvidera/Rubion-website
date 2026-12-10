@@ -7,6 +7,7 @@ import { FilterGrid } from "@/components/sections/filter-grid";
 import { articleCategories, articles } from "@/content/collections";
 import { visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Insights: Articles & ICT Commentary",
@@ -22,6 +23,7 @@ export default function InsightsPage() {
     <>
       <PageHero
         crumbs={[{ name: "Insights", path: "/insights" }]}
+        image={photos.telescope}
         overline="Insights"
         title="Perspectives on technology, security and capacity"
         intro="Articles, whitepapers and commentary for leaders responsible for technology in enterprises, public institutions and education."
