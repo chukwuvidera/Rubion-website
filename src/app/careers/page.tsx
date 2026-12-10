@@ -11,6 +11,7 @@ import { benefits, jobs } from "@/content/collections";
 import { site } from "@/content/site";
 import { showPlaceholders, visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Careers at Rubion",
@@ -26,10 +27,11 @@ export default function CareersPage() {
     <>
       <PageHero
         crumbs={[{ name: "Careers", path: "/careers" }]}
+        image={photos.parkPath}
         overline="Careers"
         title="Do meaningful work on technology that matters"
         intro="Rubion brings together people who care about doing technology properly — for organisations that rely on it every day."
-        actions={<ButtonLink href="#listings">View Open Roles</ButtonLink>}
+        actions={<ButtonLink href="#listings" variant="onDark" arrow>View Open Roles</ButtonLink>}
       />
 
       <Section aria-labelledby="culture-title">

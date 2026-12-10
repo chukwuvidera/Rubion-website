@@ -603,6 +603,77 @@ body::after {
   -webkit-text-stroke: 1px rgb(255 249 247 / 0.28);
 }
 
+/* --- Photography (Figma-inspired service pages, Dec 2026) -------------- */
+/* Photo banner hero: the picture settles from a slight zoom on load. */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}
+.hero-zoom {
+  animation: hero-zoom 2.2s var(--ease-out) both;
+}
+/* Images wipe open from the bottom edge as they scroll into view. */
+[data-reveal="clip"] {
+  transition:
+    clip-path 1.3s var(--ease-out),
+    opacity 0.9s var(--ease-out);
+}
+.motion-ready [data-reveal="clip"]:not([data-in]) {
+  clip-path: inset(18% 0 0 0 round var(--radius-card));
+  opacity: 0;
+  transform: none;
+}
+/* Picture inside a frame scales gently on hover. */
+.img-zoom img {
+  transition: transform 1.2s var(--ease-out);
+}
+.img-zoom:hover img,
+.group:hover .img-zoom img {
+  transform: scale(1.05);
+}
+/* Concentric rings and diagonal lines (decorative backgrounds). */
+.bg-rings {
+  background-image: repeating-radial-gradient(
+    circle at center,
+    transparent 0 68px,
+    rgb(196 30 58 / 0.12) 68px 69px
+  );
+  mask-image: radial-gradient(circle at center, #000 0 45%, transparent 70%);
+}
+.bg-lines {
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 46px,
+    rgb(255 249 247 / 0.07) 46px 47px
+  );
+}
+/* Accordion (native <details>): chevron turns, body fades up. */
+.acc summary {
+  list-style: none;
+}
+.acc summary::-webkit-details-marker {
+  display: none;
+}
+.acc .acc-chevron {
+  transition: transform 0.5s var(--ease-out);
+}
+.acc[open] .acc-chevron {
+  transform: rotate(180deg);
+}
+.acc[open] .acc-body {
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+/* Engagement timeline: the rule draws across as the section enters. */
+.draw-line {
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 120ms);
+}
+.motion-ready [data-stagger]:not([data-in]) .draw-line {
+  transform: scaleX(0);
+}
+
 /* --- Reduced motion: show everything, animate nothing ------------------ */
 @media (prefers-reduced-motion: reduce) {
   *,

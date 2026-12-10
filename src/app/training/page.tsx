@@ -12,6 +12,7 @@ import { courseCategories, courses, workshops } from "@/content/collections";
 import { visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "ICT Training & Capacity Building",
@@ -35,13 +36,14 @@ export default function TrainingPage() {
     <>
       <PageHero
         crumbs={[{ name: "Training", path: "/training" }]}
+        image={photos.hill}
         overline="Training & capacity building"
         title="Practical ICT training for people and institutions"
         intro="From individual professionals to whole departments, Rubion helps people build the skills to use, secure and improve the technology they depend on."
         actions={
           <>
-            <ButtonLink href="#register">Register for a Programme</ButtonLink>
-            <ButtonLink href="#corporate" variant="secondary">
+            <ButtonLink href="#register" variant="onDark" arrow>Register for a Programme</ButtonLink>
+            <ButtonLink href="#corporate" variant="onDarkOutline">
               Corporate training
             </ButtonLink>
           </>

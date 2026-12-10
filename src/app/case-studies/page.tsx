@@ -10,6 +10,7 @@ import { getIndustryName } from "@/content/industries";
 import { getArmName } from "@/content/solutions";
 import { visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Case Studies",
@@ -26,6 +27,7 @@ export default function CaseStudiesPage() {
     <>
       <PageHero
         crumbs={[{ name: "Case Studies", path: "/case-studies" }]}
+        image={photos.poleCamera}
         overline="Case studies"
         title="Our work in practice"
         intro="Examples of the challenges Rubion helps organisations solve. Client names appear only with written permission; otherwise engagements are anonymised."

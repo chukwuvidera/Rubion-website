@@ -6,6 +6,7 @@ import { IndustryCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { launchIndustries, laterIndustries } from "@/content/industries";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Industries We Serve",
@@ -19,6 +20,7 @@ export default function IndustriesPage() {
     <>
       <PageHero
         crumbs={[{ name: "Industries", path: "/industries" }]}
+        image={photos.townAerial}
         overline="Industries"
         title="Technology for sectors that carry real responsibility"
         intro="Every sector has its own regulations, risks and expectations. Rubion shapes each engagement around the context your organisation operates in."

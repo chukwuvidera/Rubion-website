@@ -1,7 +1,7 @@
 # Rubion Technologies — Website Source of Truth
 
-**Status:** v0.3: Phase 1 site built (with the motion layer) on placeholders, awaiting Rubion content
-**Last updated:** 2026-12-09
+**Status:** v0.4: Phase 1 site built (motion layer, Figma-inspired service and About pages) on placeholders, awaiting Rubion content
+**Last updated:** 2026-12-10
 **Decision owner:** the Rubion project owner. Claude records decisions but does not decide company facts.
 
 This file brings requirements, brand rules, decisions and open questions together in one place. If a source disagrees with this file, apply the precedence rules in §0, update this file and add an entry to the Change log (§12).
@@ -20,6 +20,8 @@ This file brings requirements, brand rules, decisions and open questions togethe
 6. Claude recommendations, always labelled as such.
 
 Designer mockups in Drive are **not** used. Owner decision, 2026-12-09.
+
+The owner's Figma file *Rubion (Chukwuvidera)* (frames: Homepage, About us, Services) **is** used as visual inspiration and as the photo source. Owner decision, 2026-12-10. Its copy is reused only where it matches a PRD service, and its numbers, logos and founder details are treated as unconfirmed (see §4 and §10).
 
 Status labels: `CONFIRMED` (in a Rubion source) · `DECIDED` (owner) · `DRAFT` (copy written for review, no factual claims) · `PLACEHOLDER` (stands in for missing business facts) · `OPEN`.
 
@@ -131,7 +133,12 @@ Type-scale change for impact (owner request): the home display H1 goes up to 84p
 - `public/brand/rubion-logo-on-dark.svg` is used in the header (Deep Ruby) and the footer (Obsidian). `rubion-logo-on-light.svg` is used for light surfaces and JSON-LD. `rubion-gem.svg` is the gem mark alone. All of them are trimmed from the Drive SVGs.
 - `src/app/icon.svg` (gem), `apple-icon.png`, `opengraph-image.png` and `twitter-image.png` were rendered from the brand assets.
 - `public/brand/bg-glow.jpg` is the Obsidian ruby-glow background. It is used in the "Why Rubion" band and the closing CTA.
-- Still needed: approved photography, product screenshots, partner logos (with permission) and team portraits.
+- `src/assets/images/*.jpg`: 19 photographs exported from the owner's Figma file (2026-12-10), resized to 1920px wide, JPEG q80. Alt text and focal points live in `src/content/images.ts`; pages refer to them by name (`photos.coast`, etc.).
+  - Service heroes / overview / audience images are mapped per service in `src/content/service-pages.ts`.
+  - Listing heroes: solutions→smoke, industries→townAerial, training→hill, partnerships→bridge, careers→parkPath, products→staircase, insights→telescope, case-studies→poleCamera.
+  - `founder.jpg` is the Figma portrait. It is shown on /about tagged "to confirm" (placeholder status).
+  - **Not imported from Figma:** third-party brand logos (no written permission), template/stock thumbnails unrelated to Rubion, and the metrics shown in the frames.
+- Still needed: confirmation that the Figma photography is licensed for web use, product screenshots, partner logos (with permission) and approved team portraits.
 
 ---
 
@@ -219,9 +226,10 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 
 1. Office address, opening hours and permission to embed a Google Map.
 2. Social profile URLs (LinkedIn, X, Facebook, YouTube).
-3. Founder bio, portrait and LinkedIn; any other leadership.
+3. Founder bio, portrait and LinkedIn; any other leadership. The Figma file names the founder **"Praise Oshilim"**; the confirmed name in use is **"Praise Kelechi O."**. Which is correct? The Figma bio, portrait and stats (10+ years, 80+ projects, 15+ enterprise clients, 6 countries) are shown as placeholders until confirmed.
 4. Company story, founding year and mission statement.
-5. Confirmed sub-services for each of the five service arms, and approval of the draft service copy.
+5. Confirmed sub-services for each of the five service arms (the "What's included" lists are proposed placeholders), and approval of the draft service copy.
+5a. Licence for the photographs in the Figma file.
 6. At least 3 approved case studies (anonymised unless written permission exists).
 7. At least 5 articles with author names.
 8. Training courses, schedules, fees and delivery modes; the workshop calendar.
@@ -249,6 +257,9 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-09 | Code lives in `github.com/chukwuvidera/Rubion-website` | Owner |
 | 2026-12-09 | Header is Deep Ruby with the on-dark logo; heroes are Pearl so the ruby CTA stays on Pearl | Claude (follows the brand rule) |
 | 2026-12-09 | Make the site as dramatic as cqubedigital.com, with its micro-interactions (§3a). This supersedes the "Trukkas simplicity first" direction for motion and scale. | Owner |
+| 2026-12-10 | Use the Figma Homepage, About us and Services frames as inspiration; fill thin sections and use the Figma photography | Owner |
+| 2026-12-10 | Keep the five PRD service arms, restyled in the Figma Services layout (photo hero, overview, audience, approach, included accordion, engagement, work, closing). Reuse Figma copy only where a service matches. | Owner |
+| 2026-12-10 | Include the Figma founder photo, bio and stats, marked unconfirmed (placeholder) | Owner |
 
 ---
 
@@ -259,3 +270,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-09 | v0.1: discovery document created (outside the repo). |
 | 2026-12-09 | v0.2: owner decisions applied and PRD/BIS reconciled. Phase 1 site built with all routes, forms, SEO, consent, tests and CI. Document moved into the repo. |
 | 2026-12-09 | v0.3: added the motion and micro-interaction layer (§3a), the home page redesign, DM Serif Display Italic, and a footer brand line ("Precision. Trust. Impact." from Brand Guideline p2). |
+| 2026-12-10 | v0.4: Figma-inspired pass. Service pages rebuilt in the Figma Services layout (`src/content/service-pages.ts`); photo-banner `PageHero` on listing pages; About rebuilt (story, stats, mission/vision, founder, beliefs, values, process); home gains a landscape band, photo hover on solution cards, a case-study image and a photo CTA. New motion helpers: `data-reveal="clip"`, `.hero-zoom`, `.img-zoom`, `.acc` accordion, `.draw-line`. |

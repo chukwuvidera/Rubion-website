@@ -34,6 +34,7 @@ export function SectionHeading({
   align = "left",
   dark = false,
   className,
+  size = "md",
   as: As = "h2",
 }: {
   overline?: string;
@@ -43,6 +44,8 @@ export function SectionHeading({
   align?: "left" | "center";
   dark?: boolean;
   className?: string;
+  /** "lg" is the larger display heading used on the Figma-style service and About pages. */
+  size?: "md" | "lg";
   as?: "h1" | "h2";
 }) {
   return (
@@ -63,7 +66,7 @@ export function SectionHeading({
         id={id}
         className={cn(
           "font-display",
-          As === "h1" ? "text-h1" : "text-h2",
+          As === "h1" ? "text-h1" : size === "lg" ? "text-[2.25rem] leading-[1.08] sm:text-[2.875rem]" : "text-h2",
           dark ? "text-pearl" : "text-obsidian",
         )}
       >

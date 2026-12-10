@@ -9,6 +9,7 @@ import { FormSection } from "@/components/sections/form-section";
 import { partners } from "@/content/collections";
 import { showPlaceholders, visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
 
 export const metadata: Metadata = pageMetadata({
   title: "Partnerships & Distribution",
@@ -53,10 +54,11 @@ export default function PartnershipsPage() {
     <>
       <PageHero
         crumbs={[{ name: "Partnerships", path: "/partnerships" }]}
+        image={photos.bridge}
         overline="Partnerships"
         title="Grow with a partner who knows the market"
         intro="Rubion works with technology vendors, distributors, integrators and institutions to deliver dependable solutions to the organisations we serve."
-        actions={<ButtonLink href="#inquiry">Become a Channel Partner</ButtonLink>}
+        actions={<ButtonLink href="#inquiry" variant="onDark" arrow>Become a Channel Partner</ButtonLink>}
       />
 
       <Section aria-labelledby="models-title">

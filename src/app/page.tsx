@@ -18,6 +18,8 @@ import { site } from "@/content/site";
 import { getArmName } from "@/content/solutions";
 import { showPlaceholders, visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
+import { photos } from "@/content/images";
+import { servicePages } from "@/content/service-pages";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -162,6 +164,34 @@ export default function HomePage() {
         </div>
       </Section>
 
+      {/* 3b — Landscape band (owner's Figma photography) --------------------------- */}
+      <div className="bg-pearl pb-20 sm:pb-28">
+        <div className="container-page">
+          <figure data-reveal="clip" className="relative h-[20rem] overflow-hidden rounded-[16px] sm:h-[28rem] lg:h-[36rem]">
+            <div className="absolute inset-x-0 -top-[14%] -bottom-[14%]" data-parallax="-0.14">
+              <Image
+                src={photos.coast.src}
+                alt={photos.coast.alt}
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1400px) 1312px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: photos.coast.position }}
+              />
+            </div>
+            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(0deg,rgb(26_10_12/0.55),transparent_45%)]" />
+            <figcaption className="absolute right-5 bottom-5 left-5 flex flex-wrap items-end justify-between gap-4 sm:right-8 sm:bottom-8 sm:left-8">
+              <span className="max-w-md font-display text-[1.5rem] leading-tight text-pearl sm:text-[2rem]">
+                Technology shaped around the environments it serves.
+              </span>
+              <span className="rounded-full border border-pearl/40 bg-obsidian/40 px-4 py-2 font-mono text-[0.75rem] tracking-[0.14em] text-pearl uppercase backdrop-blur-md">
+                Precision · Trust · Impact
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
       {/* 4 — Solutions (dark, spotlight cards) ------------------------------------ */}
       <section aria-labelledby="solutions-title" className="relative isolate overflow-hidden bg-obsidian surface-dark">
         <div aria-hidden="true" className="bg-grid-dark absolute inset-0 -z-10" />
@@ -198,8 +228,15 @@ export default function HomePage() {
               <li key={arm.slug} className="bg-obsidian">
                 <div
                   data-spotlight=""
-                  className="group relative flex h-full flex-col p-8 [--spot:rgb(234_62_87/0.16)] sm:p-10"
+                  className="group relative isolate flex h-full flex-col overflow-hidden p-8 [--spot:rgb(234_62_87/0.16)] sm:p-10"
                 >
+                  <Image
+                    src={photos[servicePages[arm.slug]?.images.hero ?? "staircase"].src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="-z-10 scale-110 object-cover opacity-0 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-25 group-focus-within:opacity-25"
+                  />
                   <div className="flex items-start justify-between">
                     <FeatureIcon
                       name={arm.icon}
@@ -299,9 +336,20 @@ export default function HomePage() {
               </div>
             </div>
             <div data-reveal="scale" className="lg:col-span-7">
+            <figure className="img-zoom relative aspect-[16/9] overflow-hidden rounded-[12px]">
+              <Image
+                src={photos.poleCamera.src}
+                alt=""
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+                className="object-cover"
+                style={{ objectPosition: "50% 30%" }}
+              />
+            </figure>
             <dl
               data-tilt="3"
-              className="grid gap-6 rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card-hover)] sm:p-10"
+              className="relative mx-4 -mt-24 grid gap-6 rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card-hover)] sm:mx-8 sm:p-10"
             >
               <div>
                 <dt className="text-overline font-semibold tracking-[0.12em] text-steel uppercase">Challenge</dt>
@@ -514,6 +562,7 @@ export default function HomePage() {
 
       {/* 13 — Final CTA -------------------------------------------------------------------- */}
       <CtaBand
+        image={photos.mountains}
         title={
           <>
             Have a technology challenge? <AccentDark>Let’s solve it.</AccentDark>
