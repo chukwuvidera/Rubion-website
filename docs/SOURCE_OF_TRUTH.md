@@ -266,6 +266,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | No grid-line backgrounds anywhere; home solution cards keep the spotlight and arrow interactions without photos | Owner |
 | 2026-12-11 | "Request a Consulting Engagement" becomes "Request engagement"; its form opens in a modal with an overlay instead of sitting at the bottom of service pages | Owner |
 | 2026-12-11 | Remove all visible placeholder badges. Placeholder content itself stays (and still hides when `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false`). | Owner |
+| 2026-12-11 | Home hero redesigned with betterstack.com's hero as inspiration: Obsidian background, horizon arc with a drifting rim light, left-aligned headline, pill buttons (`onDark` / `onDarkOutline`, since Polished Ruby is not allowed on dark), and a framed service strip in place of client logos. This replaces the Pearl home hero and the ruby service marquee band. Inner-page heroes are unchanged. | Owner |
 
 ---
 
@@ -283,3 +284,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | Removed the short dash before section overlines (e.g. "Who we are") in `SectionHeading`, `PageHero` and the home page (owner request). |
 | 2026-12-11 | "What's included" accordions on service pages open one group at a time (`<details name>`, with a fallback in `MotionController` for older browsers). The site has no other accordions; the desktop menus already open one at a time. |
 | 2026-12-11 | Removed the `PlaceholderTag` badge component and all 30 of its uses (including the badge inside `PlaceholderBlock`). |
+| 2026-12-11 | New home hero (`.hero-horizon*`, `.hero-grain`, `.hero-rule` in globals.css); removed the hero gem, floating tags, scroll cue and the ruby marquee band, and their unused styles. The header motion test now waits for the motion controller before scrolling. |

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, CaretRight } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { FeatureIcon } from "@/components/ui/icon";
@@ -38,15 +38,6 @@ const valueProps = [
   { icon: "graduation", text: "Skills transfer so your team can run what we build" },
 ] as const;
 
-/** Labels floating around the hero gem: the service arms in short form. */
-const heroTags = [
-  { label: "Consulting", className: "top-[8%] left-[2%]", delay: "1.2s" },
-  { label: "Cloud & Security", className: "top-[18%] right-[-4%]", delay: "1.4s" },
-  { label: "GovTech", className: "bottom-[24%] left-[-6%]", delay: "1.6s" },
-  { label: "Distribution", className: "bottom-[10%] right-[2%]", delay: "1.8s" },
-  { label: "Training", className: "top-[52%] right-[-10%]", delay: "2s" },
-];
-
 const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
 
 export default function HomePage() {
@@ -60,80 +51,79 @@ export default function HomePage() {
     <>
       <JsonLd data={organizationJsonLd()} />
 
-      {/* 1 — Hero ------------------------------------------------------------ */}
-      <section className="relative isolate overflow-hidden bg-pearl">
-        <div
-          aria-hidden="true"
-          className="glow-drift absolute -top-48 -right-32 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(234_62_87/0.22),rgb(242_212_200/0.35)_40%,transparent_70%)] blur-2xl"
-        />
-        <div className="container-page grid min-h-[calc(100svh-var(--header-height))] items-center gap-12 py-16 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-7">
-            <p
-              className="load-in mb-8 inline-flex items-center gap-2.5 rounded-full border border-steel/25 bg-white/70 px-4 py-2 text-caption font-medium text-charcoal backdrop-blur"
-              style={delay(0)}
+      {/* 1 — Hero: dark horizon (betterstack.com-inspired) + service strip ----------- */}
+      <section
+        aria-labelledby="hero-title"
+        className="relative isolate flex min-h-[calc(100svh-var(--header-height))] flex-col overflow-hidden bg-obsidian surface-dark"
+      >
+        <div aria-hidden="true" className="hero-horizon">
+          <div className="hero-horizon-halo" />
+          <div className="hero-horizon-body" />
+          <div className="hero-horizon-rim hero-horizon-rim--glow" />
+          <div className="hero-horizon-rim" />
+        </div>
+        <div aria-hidden="true" className="hero-grain absolute inset-0 -z-10" />
+
+        <div className="container-page flex flex-1 flex-col justify-center pt-16 pb-20 sm:pt-20 lg:pb-24">
+          <h1
+            id="hero-title"
+            className="max-w-[15ch] font-display text-[3rem] leading-[1.02] tracking-[-0.01em] text-pearl sm:text-[4.25rem] xl:text-[5rem]"
+          >
+            <SplitWords mode="load" baseDelay={150}>
+              Technology, engineered to <AccentDark>endure.</AccentDark>
+            </SplitWords>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className="load-in ml-1 inline-block size-[0.26em] -translate-y-[0.62em] fill-champagne/80 align-baseline"
+              style={delay(900)}
             >
-              <span aria-hidden="true" className="pulse-dot size-2 rounded-full bg-ruby" />
-              Full-spectrum ICT · Enterprise · Government · Institutions
-            </p>
-            <h1 className="font-display text-[3rem] leading-[1.02] tracking-[-0.01em] text-obsidian sm:text-[4.25rem] xl:text-[5.25rem]">
-              <SplitWords mode="load" baseDelay={150}>
-                Technology, engineered to <Accent>endure.</Accent>
-              </SplitWords>
-            </h1>
-            <p className="load-in mt-8 max-w-xl text-lead text-steel" style={delay(650)}>
-              Rubion is a full-spectrum ICT partner for enterprises, government and institutions — from strategy and
-              secure infrastructure to the equipment, platforms and skills that keep them running.
-            </p>
-            <div className="load-in mt-10 flex flex-wrap gap-3" style={delay(800)}>
-              <ButtonLink href="/contact#consulting" arrow data-magnetic="0.3">
-                Request engagement
-              </ButtonLink>
-              <ButtonLink href="/solutions" variant="secondary" data-magnetic="0.3">
-                Explore Solutions
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="relative hidden lg:col-span-5 lg:block" aria-hidden="true">
-            <div data-mouse-parallax="-28" className="relative mx-auto w-full max-w-[26rem]">
-              <div className="absolute inset-[-18%] -z-10 rounded-full bg-[radial-gradient(circle,rgb(196_30_58/0.18),transparent_62%)]" />
-              <div className="bob" style={{ "--delay": "2s" } as React.CSSProperties}>
-                <GemMark assemble shine className="drop-shadow-[0_40px_40px_rgb(108_13_25/0.35)]" />
-              </div>
-            </div>
-            {heroTags.map((t) => (
-              <span key={t.label} data-mouse-parallax="14" className={`absolute ${t.className}`}>
-                <span
-                  className="tag-in block rounded-full border border-steel/20 bg-white/85 px-3.5 py-1.5 text-caption font-medium text-charcoal shadow-[var(--shadow-card)] backdrop-blur"
-                  style={{ "--delay": t.delay } as React.CSSProperties}
-                >
-                  {t.label}
-                </span>
-              </span>
-            ))}
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          className="load-in absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-overline tracking-[0.2em] text-steel uppercase lg:flex"
-          style={delay(1400)}
-        >
-          Scroll
-          <span className="scroll-cue relative block h-12 w-px overflow-hidden bg-steel/20 text-ruby" />
-        </div>
-      </section>
-
-      {/* 2 — Service marquee ---------------------------------------------------- */}
-      <section aria-label="Rubion service arms" className="bg-ruby py-5 text-white">
-        <Marquee
-          items={solutions.map((s) => s.shortName)}
-          itemClassName="font-display text-[1.75rem] italic"
-          separator={
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-white/70">
               <path d="M8 0 16 8 8 16 0 8Z" />
             </svg>
-          }
-        />
+          </h1>
+          <p className="load-in mt-7 max-w-[42rem] text-lead text-pearl/75" style={delay(650)}>
+            Strategy, secure infrastructure, equipment, platforms and skills.
+            <br className="hidden sm:block" /> One accountable ICT partner for enterprises, government and institutions.
+          </p>
+          <div className="load-in mt-10 flex flex-wrap gap-3" style={delay(800)}>
+            <ButtonLink href="/contact#consulting" variant="onDark" className="rounded-full px-6" data-magnetic="0.3">
+              Request engagement
+            </ButtonLink>
+            <ButtonLink
+              href="/solutions"
+              variant="onDarkOutline"
+              className="group rounded-full border-pearl/20 bg-pearl/[0.04] px-6 backdrop-blur-sm"
+              data-magnetic="0.3"
+            >
+              Explore Solutions
+              <CaretRight size={14} weight="bold" aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5" />
+            </ButtonLink>
+          </div>
+        </div>
+
+        {/* Framed strip: the six service arms (no client logos until approved, PRD C5) */}
+        <div className="load-in relative max-md:bg-obsidian" style={delay(1100)}>
+          <div aria-hidden="true" className="hero-rule absolute inset-x-0 top-0" />
+          <div className="container-page">
+            <div className="relative grid items-center gap-5 border-x border-pearl/10 px-6 py-7 sm:px-8 md:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] md:gap-10">
+              <span aria-hidden="true" className="absolute -top-[3px] -left-[3px] size-1.5 rounded-full bg-pearl/35" />
+              <span aria-hidden="true" className="absolute -top-[3px] -right-[3px] size-1.5 rounded-full bg-pearl/35" />
+              <p className="text-caption leading-relaxed text-pearl/60">
+                Six service arms, one partner for <span className="text-pearl">enterprise, government and institutions</span>
+              </p>
+              <Marquee
+                items={solutions.map((s) => s.shortName)}
+                speed={46}
+                itemClassName="font-display text-[1.375rem] text-pearl/55"
+                separator={
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="size-2.5 fill-rose-facet/70">
+                    <path d="M8 0 16 8 8 16 0 8Z" />
+                  </svg>
+                }
+              />
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* 3 — Statement (scroll-scrubbed) + value props ------------------------- */}

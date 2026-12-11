@@ -37,6 +37,7 @@ test("header hides on scroll down and returns on scroll up", async ({ page, isMo
   test.skip(isMobile, "pointer-driven check runs on desktop");
   await page.goto("/");
   const header = page.locator("[data-header]");
+  await expect(page.locator("html")).toHaveClass(/motion-ready/); // the scroll listener is attached
   await page.mouse.wheel(0, 1600);
   await expect(header).toHaveAttribute("data-hidden", "");
   await page.mouse.wheel(0, -400);
