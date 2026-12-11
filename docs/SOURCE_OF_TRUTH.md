@@ -280,3 +280,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | Removed the `bg-grid` / `bg-grid-dark` backgrounds (home, page heroes, About, service pages, CTA band) and the hover photos on the home solution cards. |
 | 2026-12-11 | Renamed the consulting button to "Request engagement"; added the engagement dialog and removed the inline inquiry form from the five service pages. |
 | 2026-12-11 | Removed the short dash before section overlines (e.g. "Who we are") in `SectionHeading`, `PageHero` and the home page (owner request). |
+| 2026-12-11 | "What's included" accordions on service pages open one group at a time (`<details name>`, with a fallback in `MotionController` for older browsers). The site has no other accordions; the desktop menus already open one at a time. |

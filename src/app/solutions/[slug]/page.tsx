@@ -233,7 +233,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         ) : null}
         <div data-stagger className="mx-auto mt-12 max-w-3xl border-t border-steel/20">
           {page.included.groups.map((group, i) => (
-            <details key={group.title} className="acc group border-b border-steel/20" open={i === 0}>
+            <details key={group.title} name="included" className="acc group border-b border-steel/20" open={i === 0}>
               <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-6 py-6 focus-visible:outline-offset-4">
                 <h3 className="font-display text-[1.5rem] leading-tight text-charcoal transition-colors duration-300 group-open:text-ruby group-hover:text-ruby sm:text-[1.875rem]">
                   {group.title}

@@ -189,6 +189,20 @@ export function MotionController() {
       { passive: true, signal },
     );
 
+    // Exclusive accordions: opening a <details name="…"> closes the others with that name.
+    // Modern browsers do this natively; this covers older ones.
+    document.addEventListener(
+      "toggle",
+      (e) => {
+        const el = e.target;
+        if (!(el instanceof HTMLDetailsElement) || !el.open || !el.name) return;
+        document.querySelectorAll<HTMLDetailsElement>("details[name]").forEach((other) => {
+          if (other !== el && other.name === el.name && other.open) other.open = false;
+        });
+      },
+      { capture: true, signal },
+    );
+
     return () => {
       ac.abort();
       observers.forEach((o) => o.disconnect());

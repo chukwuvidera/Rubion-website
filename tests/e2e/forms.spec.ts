@@ -58,6 +58,20 @@ test("service pages have no inline inquiry form", async ({ page }) => {
   await expect(page.locator("#inquiry")).toHaveCount(0);
 });
 
+test("What's included opens one group at a time", async ({ page }) => {
+  await page.goto("/solutions/enterprise-it-consulting");
+  const groups = page.locator("details.acc");
+  expect(await groups.count()).toBeGreaterThan(1);
+  await expect(groups.nth(0)).toHaveAttribute("open", "");
+  await groups.nth(1).locator("summary").click();
+  await expect(groups.nth(1)).toHaveAttribute("open", "");
+  await expect(groups.nth(0)).not.toHaveAttribute("open", "");
+  await groups.nth(2).locator("summary").click();
+  await expect(groups.nth(2)).toHaveAttribute("open", "");
+  await expect(groups.nth(1)).not.toHaveAttribute("open", "");
+  expect(await page.locator("details.acc[open]").count()).toBe(1);
+});
+
 test("newsletter rejects an invalid email", async ({ page }) => {
   await page.goto("/insights/placeholder-insight-one");
   const signup = page.locator("aside").filter({ has: page.getByRole("heading", { name: "Get new insights by email" }) });
