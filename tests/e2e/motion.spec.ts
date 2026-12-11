@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 test("sections below the fold reveal when scrolled into view", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/motion-ready/);
-  const values = page.locator("ol[data-stagger]").first();
+  const values = page.locator("main ul[data-stagger]").first();
   await expect(values).not.toHaveAttribute("data-in");
   await values.scrollIntoViewIfNeeded();
   await expect(values).toHaveAttribute("data-in", "");
@@ -29,7 +29,7 @@ test.describe("reduced motion", () => {
       () => document.querySelectorAll("[data-reveal]:not([data-in]), [data-stagger]:not([data-in])").length,
     );
     expect(pending).toBe(0);
-    await expect(page.locator(".marquee-track").first()).toHaveCSS("animation-name", "none");
+    await expect(page.locator(".hero-zoom").first()).toHaveCSS("animation-name", "none");
   });
 });
 

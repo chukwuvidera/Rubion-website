@@ -80,6 +80,7 @@
 @media (min-width: 1024px) {
   :root {
     --page-margin: 48px;
+    --header-height: 80px;
   }
 }
 @media (min-width: 1280px) {
@@ -687,6 +688,32 @@ html:has(dialog.engagement-dialog[open]) {
   }
 }
 
+/* --- Home page (owner's Figma homepage, Dec 2026) ------------------------ */
+/* Concentric rings in the corner of the "Meet your enterprise expert" cards. */
+.card-rings::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 326px;
+  height: 326px;
+  right: -150px;
+  top: 50%;
+  translate: 0 -50%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle, transparent 0 17px, var(--ring, rgb(255 255 255 / 0.15)) 17px 18px);
+}
+/* Faint contour lines behind the case studies. */
+.bg-topo {
+  background-image: repeating-radial-gradient(
+    ellipse 70% 55% at 18% 35%,
+    transparent 0 34px,
+    rgb(201 132 122 / 0.22) 34px 35.5px,
+    transparent 36.5px 40px
+  );
+  mask-image: linear-gradient(to bottom, transparent, black 12%, black 65%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -702,7 +729,8 @@ html:has(dialog.engagement-dialog[open]) {
   .glow-drift,
   .bob,
   .scroll-cue::after,
-  .gem-shine {
+  .gem-shine,
+  .hero-zoom {
     animation: none !important;
   }
   [data-tilt],

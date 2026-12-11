@@ -50,10 +50,10 @@ export function DesktopNav() {
 
   const linkClass = (active: boolean) =>
     cn(
-      "relative inline-flex min-h-11 items-center gap-1 px-1 text-button font-medium text-pearl/90 transition-colors hover:text-white",
-      "after:absolute after:inset-x-1 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-pearl after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)]",
+      "relative inline-flex min-h-11 items-center gap-1 px-1 text-body font-medium text-obsidian transition-colors hover:text-ruby",
+      "after:absolute after:inset-x-1 after:bottom-1.5 after:h-0.5 after:rounded-full after:bg-ruby after:transition-transform after:duration-500 after:ease-[cubic-bezier(0.16,1,0.3,1)]",
       active
-        ? "text-white after:origin-left after:scale-x-100"
+        ? "text-ruby after:origin-left after:scale-x-100"
         : "after:origin-right after:scale-x-0 hover:after:origin-left hover:after:scale-x-100",
     );
 
@@ -171,7 +171,7 @@ export function MobileNav() {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-pearl hover:bg-white/10 xl:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-obsidian hover:bg-mist xl:hidden"
         >
           <List size={26} aria-hidden="true" />
           <span className="sr-only">Open menu</span>
@@ -180,10 +180,10 @@ export function MobileNav() {
       <Dialog.Portal>
         <Dialog.Overlay className="overlay-fade fixed inset-0 z-50 bg-obsidian/60" />
         <Dialog.Content className="drawer-slide fixed inset-y-0 right-0 z-50 flex w-full max-w-sm flex-col bg-pearl shadow-[var(--shadow-card-hover)] focus:outline-none">
-          <div className="flex h-[var(--header-height)] items-center justify-between bg-deep-ruby px-4 surface-dark">
-            <Dialog.Title className="text-button font-semibold text-pearl">Menu</Dialog.Title>
+          <div className="flex h-[var(--header-height)] items-center justify-between border-b border-champagne/60 bg-pearl px-4">
+            <Dialog.Title className="text-button font-semibold text-obsidian">Menu</Dialog.Title>
             <Dialog.Description className="sr-only">Site navigation</Dialog.Description>
-            <Dialog.Close className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-pearl hover:bg-white/10">
+            <Dialog.Close className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md text-obsidian hover:bg-mist">
               <X size={24} aria-hidden="true" />
               <span className="sr-only">Close menu</span>
             </Dialog.Close>

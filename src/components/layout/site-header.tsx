@@ -2,26 +2,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { DesktopNav, MobileNav } from "./main-nav";
 import { ButtonLink } from "@/components/ui/button";
+import { ENGAGEMENT_HREF } from "@/lib/engagement";
 
-/** Sticky Deep Ruby top bar with white text (Build Prompt §7). */
+/** Sticky light top bar with a Polished Ruby "Start a Project" button (owner's Figma homepage, 2026-12-11). */
 export function SiteHeader() {
   return (
-    <header data-header className="sticky top-0 z-40 bg-deep-ruby surface-dark">
+    <header data-header className="sticky top-0 z-40 border-b border-champagne/60 bg-pearl">
       <div className="container-page flex h-[var(--header-height)] items-center justify-between gap-6">
         <Link href="/" className="shrink-0 rounded-sm" aria-label="Rubion Technologies — home">
           <Image
-            src="/brand/rubion-logo-on-dark.svg"
+            src="/brand/rubion-logo-on-light.svg"
             alt=""
             width={140}
             height={49}
             priority
-            className="h-10 w-auto"
+            className="h-10 w-auto lg:h-11"
           />
         </Link>
         <DesktopNav />
         <div className="flex items-center gap-2">
-          <ButtonLink href="/contact" variant="onDark" size="sm" className="hidden sm:inline-flex" data-magnetic="0.2">
-            Contact us
+          <ButtonLink href={ENGAGEMENT_HREF} size="sm" className="hidden sm:inline-flex" data-magnetic="0.2">
+            Start a Project
           </ButtonLink>
           <MobileNav />
         </div>

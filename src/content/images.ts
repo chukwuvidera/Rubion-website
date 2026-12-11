@@ -4,6 +4,7 @@ import bridge from "@/assets/images/bridge.jpg";
 import cityCranes from "@/assets/images/city-cranes.jpg";
 import coast from "@/assets/images/coast.jpg";
 import conservatory from "@/assets/images/conservatory.jpg";
+import cottage from "@/assets/images/cottage.jpg";
 import dartboard from "@/assets/images/dartboard.jpg";
 import founder from "@/assets/images/founder.jpg";
 import heritageBuilding from "@/assets/images/heritage-building.jpg";
@@ -38,6 +39,7 @@ const photoData = {
   cityCranes: { src: cityCranes, alt: "City skyline with construction cranes behind historic buildings", position: "50% 46%" },
   coast: { src: coast, alt: "Green clifftops and a winding inlet meeting the sea", position: "50% 55%" },
   conservatory: { src: conservatory, alt: "Glass conservatory at the end of a tree-lined garden path" },
+  cottage: { src: cottage, alt: "Stone cottage beside a lawn at the edge of a wood", position: "50% 55%" },
   dartboard: { src: dartboard, alt: "Target board with flowers resting on the rings" },
   founder: { src: founder, alt: "Black-and-white portrait of Praise Kelechi O., founder of Rubion Technologies", position: "50% 25%" },
   heritageBuilding: { src: heritageBuilding, alt: "Historic stone building framed by the branches of a large tree" },

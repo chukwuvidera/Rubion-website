@@ -33,25 +33,42 @@ export const companyMenu: NavLink[] = [
   { label: "Careers", href: "/careers", description: "Culture, open roles and how to apply." },
 ];
 
+/**
+ * Footer columns, labelled as in the owner's Figma homepage (2026-12-11). Figma lists four
+ * links per column; the remaining sections of the site are kept so nothing becomes unreachable.
+ */
 export const footerNav: { heading: string; links: NavLink[] }[] = [
-  {
-    heading: "Solutions",
-    links: [{ label: "All solutions", href: "/solutions" }, ...solutions.map((s) => ({ label: s.shortName, href: s.href }))],
-  },
   {
     heading: "Company",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Industries", href: "/industries" },
-      { label: "Partnerships", href: "/partnerships" },
-      { label: "Insights", href: "/insights" },
-      { label: "Training", href: "/training" },
+      { label: "About Us", href: "/about" },
       { label: "Careers", href: "/careers" },
+      { label: "Partnerships", href: "/partnerships" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "News & Insights", href: "/insights" },
       { label: "Contact", href: "/contact" },
     ],
   },
+  {
+    heading: "Solutions",
+    links: [
+      { label: "Enterprise IT", href: "/solutions/enterprise-it-consulting" },
+      { label: "Government Services", href: "/solutions/government-technology" },
+      { label: "Cybersecurity", href: "/solutions/cybersecurity-cloud" },
+      { label: "Tech Distribution", href: "/solutions/technology-distribution" },
+      { label: "ICT Training", href: "/solutions/training-capacity-building" },
+      { label: "Products", href: "/products" },
+    ],
+  },
 ];
+
+/**
+ * Office address shown in the footer's "Get in Touch" column. The Figma file's sample
+ * address is used until Rubion confirms its own (then set site.contact.address).
+ */
+export const footerContact = {
+  address: { text: "14 Enterprise Way, Victoria Island, Lagos", status: "placeholder" as const },
+};
 
 /** Footer legal navigation (PRD §2.3). */
 export const legalNav: NavLink[] = [

@@ -10,6 +10,9 @@ import { cn } from "@/lib/utils";
  * - secondary: 1.5px Polished Ruby outline + Polished Ruby text (5.61:1 on Pearl).
  * - ghost: text only, underline on hover.
  * - onDark / onDarkOutline: for Obsidian and Deep Ruby surfaces, where Polished Ruby is not allowed.
+ * - crimson: Rich Crimson fill, white text (8.14:1). The Figma homepage uses it on photographs and
+ *   cards, where Polished Ruby is not allowed.
+ * - neutral: white with a hairline border (Figma case-study cards).
  */
 export const buttonVariants = cva(
   "btn-fx inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] font-sans text-button font-semibold disabled:cursor-not-allowed disabled:opacity-60 [&_svg]:shrink-0",
@@ -23,6 +26,9 @@ export const buttonVariants = cva(
           "border-[1.5px] border-ruby bg-transparent text-ruby [--btn-fill:var(--color-ruby)] hover:text-white focus-visible:text-white",
         ghost: "btn-ghost text-ruby [--btn-fill:transparent]",
         onDark: "bg-pearl text-deep-ruby [--btn-fill:var(--color-champagne)] hover:shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)]",
+        crimson:
+          "bg-rich-crimson text-white [--btn-fill:var(--color-deep-ruby)] hover:shadow-[0_14px_30px_-12px_rgb(108_13_25/0.6)]",
+        neutral: "border border-charcoal/20 bg-white font-medium text-charcoal [--btn-fill:var(--color-mist)]",
         onDarkOutline:
           "border-[1.5px] border-pearl text-pearl [--btn-fill:var(--color-pearl)] hover:text-deep-ruby focus-visible:text-deep-ruby",
       },

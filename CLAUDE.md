@@ -14,14 +14,14 @@ Rubion Technologies Ltd is a Nigerian full-spectrum ICT company. This repository
   - Email: info@rubion.ng
   - Domain: rubion.ng
 - No CRM, CMS or email vendor is hard-coded. Integrations go through `src/lib/integrations/*` and are switched on by env vars.
-- Design direction: dramatic and interactive, in the spirit of cqubedigital.com (owner, 2026-12-09), expressed through Rubion's gem, ruby palette and serif display type. Never copy their text, layouts or artwork. The owner's Figma file (Homepage, About us, Services frames) is the visual reference for page layouts and the source of `src/assets/images` (2026-12-10); its numbers, logos and founder details stay placeholders until confirmed. Motion rules are in SOURCE_OF_TRUTH §3a: content visible without JS, honour reduced motion, animate transform and opacity only.
+- Design direction: dramatic and interactive, in the spirit of cqubedigital.com (owner, 2026-12-09), expressed through Rubion's gem, ruby palette and serif display type. Never copy their text, layouts or artwork. The owner's Figma file (Homepage, About us, Services frames) is the visual reference for page layouts and the source of `src/assets/images` (2026-12-10); its numbers, logos and founder details stay placeholders until confirmed. The home page, header and footer follow the Figma Homepage frame (owner, 2026-12-11; home copy in `src/content/home.ts`). Motion rules are in SOURCE_OF_TRUTH §3a: content visible without JS, honour reduced motion, animate transform and opacity only.
 
 ## Brand
 - **Colours** follow the Brand Guideline (`src/app/globals.css`):
   - Obsidian `#1A0A0C`, Deep Ruby `#6C0D19`, Polished Ruby `#C41E3A`, Rose Facet `#EA3E57`, Pearl `#FFF9F7`.
-  - The BIS extras are Rich Crimson, Rose Gold, Champagne, Charcoal, Steel and Mist. Midnight Navy is used sparingly.
+  - The BIS extras are Rich Crimson, Rose Gold, Champagne, Charcoal, Steel and Mist. Midnight Navy is used for the footer and the home insights band.
 - **Colour rules:**
-  - Polished Ruby only ever sits on white or Pearl. On dark surfaces, use the `onDark` / `onDarkOutline` buttons.
+  - Polished Ruby only ever sits on white or Pearl. On dark surfaces, use the `onDark` / `onDarkOutline` buttons; on photographs, use the Rich Crimson `crimson` button.
   - Obsidian is never a card background.
   - Pure white is for cards and modals only.
   - Never place white text on Rose Facet.

@@ -49,18 +49,18 @@ The owner decided on 2026-12-09 to **follow the brand guide for colours**. The f
 
 | Token | Hex | Source | Use |
 |---|---|---|---|
-| `obsidian` | `#1A0A0C` | Guideline | Full-bleed dark sections, footer. Never a card background. |
-| `deep-ruby` | `#6C0D19` | Guideline (BIS `#6B0F1A`) | Header, button hover, dark bands |
+| `obsidian` | `#1A0A0C` | Guideline | Full-bleed dark sections and photo overlays. Never a card background. |
+| `deep-ruby` | `#6C0D19` | Guideline (BIS `#6B0F1A`) | Button hover, dark bands |
 | `ruby` (Polished Ruby) | `#C41E3A` | Guideline | Primary CTA, links, icons — **only on white or Pearl** |
 | `rose-facet` | `#EA3E57` | Guideline (BIS `#E8425A`) | Accent icons on dark surfaces. Never behind small white text. |
 | `pearl` | `#FFF9F7` | Guideline (BIS `#FDF8F7`) | Page background (pure white is for cards and modals) |
-| `rich-crimson` | `#9B1B28` | BIS | Decorative accent rule only |
+| `rich-crimson` | `#9B1B28` | BIS | Home accent words, figure cards and the `crimson` button (white text 8.14:1), used on photos where Polished Ruby is not allowed |
 | `rose-gold` | `#C9847A` | BIS | Decorative only (2.85:1 on Pearl) |
 | `champagne` | `#F2D4C8` | BIS | Overlines on dark, hover tint on `onDark` buttons |
 | `charcoal` | `#1C1C1E` | BIS | Body text |
 | `steel` | `#4A4A4A` | BIS | Secondary text (8.5:1 on Pearl) |
 | `mist` | `#F0EEEE` | BIS | Alternate section background |
-| `midnight` | `#1A1A2E` | Build Prompt (user) | Used once, for the products teaser band |
+| `midnight` | `#1A1A2E` | Build Prompt (user) | Footer and the home insights band (Figma homepage) |
 | `success` / `error` | `#1E6B3A` / `#B3261E` | Claude | Form states (AA on white) |
 
 ### Accessibility adjustments (owner said "fix the accessibility adjustments", 2026-12-09)
@@ -71,6 +71,7 @@ The owner decided on 2026-12-09 to **follow the brand guide for colours**. The f
 | Polished Ruby on Obsidian/Deep Ruby | 3.29 ✗ | Dark surfaces use the `onDark` button (Pearl fill, Deep Ruby text) and a **Pearl focus ring** (`.surface-dark`) |
 | Rose Gold text on Pearl | 2.85 ✗ | Rose Gold is not used for text |
 | Focus visibility | — | 2px outline, 3px offset, on every interactive element |
+| Figma home cards: white on Rose Facet (`#E8425A`) and on Rose Gold | 3.6 / 2.9 ✗ | "Structured Delivery" uses Polished Ruby (5.84:1); "Local Expertise" keeps Rose Gold with Obsidian text (6.47:1) |
 | Motion | — | Every animation is switched off under `prefers-reduced-motion`. Content is fully visible without JavaScript (see §3a). |
 
 The automated axe check (WCAG 2.1 A/AA tags) finds no serious or critical violations on 29 pages, including the placeholder detail pages, at desktop and mobile sizes (`tests/e2e/a11y.spec.ts`).
@@ -267,6 +268,12 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | "Request a Consulting Engagement" becomes "Request engagement"; its form opens in a modal with an overlay instead of sitting at the bottom of service pages | Owner |
 | 2026-12-11 | Remove all visible placeholder badges. Placeholder content itself stays (and still hides when `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false`). | Owner |
 | 2026-12-11 | A betterstack.com-inspired dark home hero was tried and withdrawn; keep the Pearl home hero with the gem and the ruby service marquee | Owner |
+| 2026-12-11 | Rebuild the home page from the Figma Homepage frame (node 267:15635). This supersedes the Pearl gem hero and marquee. | Owner |
+| 2026-12-11 | Header and footer restyled site-wide to match Figma: light Pearl header with a Polished Ruby "Start a Project" button (opens the engagement dialog); Midnight footer with a large "Rubion" watermark and a "Get in Touch" column. The header menu links stay as they were. This replaces the Deep Ruby header. | Owner |
+| 2026-12-11 | Headings keep DM Serif Display (Figma uses Archivo); layout and colours follow Figma | Owner |
+| 2026-12-11 | Use the Figma home text word for word. Figures, case-study cards, service descriptions and the footer address are Figma filler, stored as placeholders in `src/content/home.ts` and `navigation.ts` | Owner |
+| 2026-12-11 | Home shows Figma's four services (Custom Software Development, Managed IT, Technology Partnerships, Security Advisory), linked to the closest service pages | Owner |
+| 2026-12-11 | Footer keeps the confirmed email and phone instead of the Figma sample contacts; the newsletter typo "newletter" is corrected; Figma's template thumbnails (Relume, Figma tutorials) are replaced with Rubion photography | Claude |
 
 ---
 
@@ -285,3 +292,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | "What's included" accordions on service pages open one group at a time (`<details name>`, with a fallback in `MotionController` for older browsers). The site has no other accordions; the desktop menus already open one at a time. |
 | 2026-12-11 | Removed the `PlaceholderTag` badge component and all 30 of its uses (including the badge inside `PlaceholderBlock`). |
 | 2026-12-11 | Reverted the trial dark home hero (never merged to main). Kept its test fix: the header motion test waits for the motion controller before scrolling. |
+| 2026-12-11 | Home rebuilt from Figma: photo hero with a strip, "Meet your enterprise expert" cards, coast landscape, four service cards, "Rubion Figures", insights carousel (`HomeCarousel`), "What we've built", photo CTA and an inline newsletter (`LeadForm inline`). New `crimson` and `neutral` button variants, `.card-rings` and `.bg-topo` decorations, `cottage.jpg` from the Figma file. Header is light (80px tall from 1024px); footer is Midnight with a CSS watermark. |

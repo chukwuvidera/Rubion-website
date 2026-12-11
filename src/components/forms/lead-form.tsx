@@ -38,13 +38,15 @@ interface LeadFormProps {
   /** Fields whose value is fixed by the page (e.g. the role being applied for). */
   hidden?: string[];
   compact?: boolean;
+  /** One row: the field and the submit button side by side, labels visually hidden (home newsletter). */
+  inline?: boolean;
   className?: string;
 }
 
 const inputBase =
   "block w-full rounded-[var(--radius-button)] border border-steel/80 bg-white px-3.5 py-3 text-body text-charcoal placeholder:text-steel/80 transition-colors hover:border-charcoal focus-visible:border-ruby focus-visible:outline-2 focus-visible:outline-offset-1 aria-[invalid=true]:border-error";
 
-export function LeadForm({ formId, options, defaultValues, hidden = [], compact, className }: LeadFormProps) {
+export function LeadForm({ formId, options, defaultValues, hidden = [], compact, inline, className }: LeadFormProps) {
   const uid = useId();
   const meta = formMeta[formId];
   const fieldDefs = allFields[formId];
@@ -169,7 +171,7 @@ export function LeadForm({ formId, options, defaultValues, hidden = [], compact,
       className={cn("relative", className)}
       aria-describedby={`${uid}-required-note`}
     >
-      <p id={`${uid}-required-note`} className={cn("mb-5 text-caption text-steel", compact && "sr-only")}>
+      <p id={`${uid}-required-note`} className={cn("mb-5 text-caption text-steel", (compact || inline) && "sr-only")}>
         Fields marked <span aria-hidden="true" className="font-semibold text-error">*</span>
         <span className="sr-only">with an asterisk</span> are required.
       </p>
@@ -181,7 +183,7 @@ export function LeadForm({ formId, options, defaultValues, hidden = [], compact,
         </div>
       ) : null}
 
-      <div className={cn("grid gap-5", !compact && "sm:grid-cols-2")}>
+      <div className={cn(inline ? "flex flex-col gap-3.5 sm:flex-row sm:items-start" : "grid gap-5", !compact && !inline && "sm:grid-cols-2")}>
         {visibleFields.map((f) => (
           <Field
             key={f.name}
@@ -190,11 +192,13 @@ export function LeadForm({ formId, options, defaultValues, hidden = [], compact,
             error={errors[f.name]?.message as string | undefined}
             register={register}
             compact={compact}
+            inline={inline}
           />
         ))}
         {hidden.map((name) => (
           <input key={name} type="hidden" {...register(name)} />
         ))}
+        {inline ? <SubmitButton pending={pending} label={meta.submitLabel} className="min-h-[54px] shrink-0 bg-rich-crimson px-8" /> : null}
       </div>
 
       {/* Honeypot (PRD §4.2) — hidden from people and assistive technology. */}
@@ -203,7 +207,7 @@ export function LeadForm({ formId, options, defaultValues, hidden = [], compact,
         <input id={`${uid}-hp`} name="company_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-6">
+      <div className={inline ? "mt-4" : "mt-6"}>
         <div className="flex items-start gap-3">
           <input
             id={consentId}
@@ -213,7 +217,7 @@ export function LeadForm({ formId, options, defaultValues, hidden = [], compact,
             aria-describedby={errors.consent ? `${consentId}-error` : undefined}
             className="mt-1 size-5 shrink-0 cursor-pointer accent-ruby"
           />
-          <label htmlFor={consentId} className={cn("text-caption", compact ? "text-steel" : "text-charcoal")}>
+          <label htmlFor={consentId} className={cn("text-caption", compact || inline ? "text-steel" : "text-charcoal")}>
             {formId === "newsletter"
               ? "I agree to receive the Rubion newsletter and understand I can unsubscribe at any time."
               : formId === "job"
@@ -233,16 +237,24 @@ export function LeadForm({ formId, options, defaultValues, hidden = [], compact,
         ) : null}
       </div>
 
-      <Button type="submit" disabled={pending} aria-disabled={pending} className={cn("mt-6", compact && "w-full")}>
-        {pending ? (
-          <>
-            <SpinnerGap size={18} className="animate-spin" aria-hidden="true" /> Sending…
-          </>
-        ) : (
-          meta.submitLabel
-        )}
-      </Button>
+      {inline ? null : (
+        <SubmitButton pending={pending} label={meta.submitLabel} className={cn("mt-6", compact && "w-full")} />
+      )}
     </form>
+  );
+}
+
+function SubmitButton({ pending, label, className }: { pending: boolean; label: string; className?: string }) {
+  return (
+    <Button type="submit" disabled={pending} aria-disabled={pending} className={className}>
+      {pending ? (
+        <>
+          <SpinnerGap size={18} className="animate-spin" aria-hidden="true" /> Sending…
+        </>
+      ) : (
+        label
+      )}
+    </Button>
   );
 }
 
@@ -262,12 +274,14 @@ function Field({
   error,
   register,
   compact,
+  inline,
 }: {
   def: FieldDef;
   id: string;
   error?: string;
   register: ReturnType<typeof useForm<FieldValues>>["register"];
   compact?: boolean;
+  inline?: boolean;
 }) {
   const hintId = def.hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
@@ -280,8 +294,8 @@ function Field({
   } as const;
 
   return (
-    <div className={cn(!compact && !def.half && "sm:col-span-2")}>
-      <label htmlFor={id} className="mb-1.5 block text-caption font-semibold text-charcoal">
+    <div className={cn(inline ? "min-w-0 flex-1" : !compact && !def.half && "sm:col-span-2")}>
+      <label htmlFor={id} className={cn("mb-1.5 block text-caption font-semibold text-charcoal", inline && "sr-only")}>
         {def.label}
         {def.required ? (
           <>
@@ -326,7 +340,8 @@ function Field({
           type={def.type}
           autoComplete={def.autoComplete}
           inputMode={def.type === "tel" ? "tel" : undefined}
-          className={inputBase}
+          placeholder={inline && def.type === "email" ? "Your email address" : undefined}
+          className={cn(inputBase, inline && "min-h-[54px] border-steel/60 bg-mist px-4")}
           {...common}
           {...register(def.name)}
         />

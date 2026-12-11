@@ -19,7 +19,7 @@ test.describe("consulting inquiry form", () => {
 
   test("submits and shows a confirmation", async ({ page }) => {
     await page.goto("/solutions/cybersecurity-cloud");
-    await page.getByRole("link", { name: "Start a project" }).click();
+    await page.getByRole("main").getByRole("link", { name: "Start a project" }).click();
     const form = page.getByRole("dialog", { name: "Request engagement" });
     await expect(form).toBeVisible();
     await expect(form.getByLabel(/Service of interest/)).toHaveValue("Cybersecurity & Cloud Infrastructure");
@@ -37,9 +37,9 @@ test.describe("consulting inquiry form", () => {
   });
 });
 
-test("Request engagement opens the form in a dialog and closes back to the button", async ({ page }) => {
+test("Start a Project opens the engagement form in a dialog and closes back to the button", async ({ page }) => {
   await page.goto("/");
-  const button = page.getByRole("main").getByRole("link", { name: "Request engagement" }).first();
+  const button = page.getByRole("main").getByRole("link", { name: "Start a Project" }).first();
   await button.click();
   const dialog = page.getByRole("dialog", { name: "Request engagement" });
   await expect(dialog).toBeVisible();
