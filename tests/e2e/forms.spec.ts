@@ -36,11 +36,11 @@ test.describe("consulting inquiry form", () => {
 });
 
 test("newsletter rejects an invalid email", async ({ page }) => {
-  await page.goto("/");
-  const footer = page.locator("footer");
-  await footer.getByLabel(/^Email/).fill("not-an-email");
-  await footer.getByRole("button", { name: "Subscribe" }).click();
-  await expect(footer.getByText(/Enter a valid email address/)).toBeVisible();
+  await page.goto("/insights/placeholder-insight-one");
+  const signup = page.locator("aside").filter({ has: page.getByRole("heading", { name: "Get new insights by email" }) });
+  await signup.getByLabel(/^Email/).fill("not-an-email");
+  await signup.getByRole("button", { name: "Subscribe" }).click();
+  await expect(signup.getByText(/Enter a valid email address/)).toBeVisible();
 });
 
 test("case study filters narrow the list", async ({ page }) => {

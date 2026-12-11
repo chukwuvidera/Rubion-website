@@ -166,7 +166,7 @@ Primary navigation: Solutions (menu of six), Products, Industries, Case Studies,
 
 ## 6. Forms and integrations (PRD §4)
 
-Eight form types are defined in `src/forms/definitions.ts`: consulting, demo, product interest, partnership, training, newsletter, general and job.
+Eight form types are defined in `src/forms/definitions.ts`: consulting, demo, product interest, partnership, training, newsletter, general and job. The newsletter signup appears on article pages only; the owner removed it from the footer on 2026-12-11.
 - The client and server share one Zod schema.
 - Required fields carry an asterisk with screen-reader text.
 - Errors use `aria-describedby`, and focus moves to the first invalid field.
@@ -260,6 +260,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-10 | Use the Figma Homepage, About us and Services frames as inspiration; fill thin sections and use the Figma photography | Owner |
 | 2026-12-10 | Keep the five PRD service arms, restyled in the Figma Services layout (photo hero, overview, audience, approach, included accordion, engagement, work, closing). Reuse Figma copy only where a service matches. | Owner |
 | 2026-12-10 | Include the Figma founder photo, bio and stats, marked unconfirmed (placeholder) | Owner |
+| 2026-12-11 | Remove the "Precision. Trust. Impact." brand line and the "Rubion Insights" newsletter card from the footer | Owner |
 
 ---
 
@@ -271,3 +272,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-09 | v0.2: owner decisions applied and PRD/BIS reconciled. Phase 1 site built with all routes, forms, SEO, consent, tests and CI. Document moved into the repo. |
 | 2026-12-09 | v0.3: added the motion and micro-interaction layer (§3a), the home page redesign, DM Serif Display Italic, and a footer brand line ("Precision. Trust. Impact." from Brand Guideline p2). |
 | 2026-12-10 | v0.4: Figma-inspired pass. Service pages rebuilt in the Figma Services layout (`src/content/service-pages.ts`); photo-banner `PageHero` on listing pages; About rebuilt (story, stats, mission/vision, founder, beliefs, values, process); home gains a landscape band, photo hover on solution cards, a case-study image and a photo CTA. New motion helpers: `data-reveal="clip"`, `.hero-zoom`, `.img-zoom`, `.acc` accordion, `.draw-line`. |
+| 2026-12-11 | Footer simplified: brand line and newsletter card removed; the newsletter test now runs on an article page. |
