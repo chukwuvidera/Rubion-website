@@ -95,7 +95,6 @@ export function PageHero({
           <div className={cn(aside ? "lg:col-span-7" : "max-w-3xl")}>
             {overline ? (
               <p className="load-in mb-4 inline-flex items-center gap-3 text-overline font-semibold tracking-[0.12em] text-ruby uppercase">
-                <span aria-hidden="true" className="h-px w-8 bg-ruby/70" />
                 {overline}
               </p>
             ) : null}

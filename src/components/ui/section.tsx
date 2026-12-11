@@ -58,7 +58,6 @@ export function SectionHeading({
             dark ? "text-champagne" : "text-ruby",
           )}
         >
-          <span aria-hidden="true" className={cn("h-px w-8", dark ? "bg-champagne/70" : "bg-ruby/70")} />
           {overline}
         </p>
       ) : null}

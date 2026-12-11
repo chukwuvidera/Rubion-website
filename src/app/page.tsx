@@ -140,7 +140,6 @@ export default function HomePage() {
       <Section aria-label="About Rubion in brief" className="lg:py-32">
         <div className="grid gap-12 lg:grid-cols-12">
           <p data-reveal="fade" className="inline-flex h-fit items-center gap-3 text-overline font-semibold tracking-[0.12em] text-ruby uppercase lg:col-span-3">
-            <span aria-hidden="true" className="h-px w-8 bg-ruby/70" />
             Who we are
           </p>
           <div className="lg:col-span-9">
@@ -200,7 +199,6 @@ export default function HomePage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p data-reveal="fade" className="mb-4 inline-flex items-center gap-3 text-overline font-semibold tracking-[0.12em] text-champagne uppercase">
-                <span aria-hidden="true" className="h-px w-8 bg-champagne/70" />
                 Solutions
               </p>
               <h2 id="solutions-title" className="font-display text-[2.5rem] leading-[1.05] text-pearl sm:text-[3.5rem]">
@@ -306,7 +304,6 @@ export default function HomePage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-5">
               <p data-reveal="fade" className="mb-3 inline-flex items-center gap-3 text-overline font-semibold tracking-[0.12em] text-ruby uppercase">
-                <span aria-hidden="true" className="h-px w-8 bg-ruby/70" />
                 Featured case study
               </p>
               <h2 id="featured-title" className="font-display text-h2 text-obsidian sm:text-[2.25rem] sm:leading-[1.15]">
@@ -412,7 +409,6 @@ export default function HomePage() {
         <div className="container-page grid gap-8 py-20 sm:py-24 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-8">
             <p data-reveal="fade" className="mb-4 inline-flex items-center gap-3 text-overline font-semibold tracking-[0.12em] text-champagne uppercase">
-              <span aria-hidden="true" className="h-px w-8 bg-champagne/70" />
               Products & Platforms
             </p>
             <h2 id="products-title" className="font-display text-[2.25rem] leading-[1.1] text-pearl sm:text-[3rem]">
