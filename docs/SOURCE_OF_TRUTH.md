@@ -261,6 +261,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-10 | Keep the five PRD service arms, restyled in the Figma Services layout (photo hero, overview, audience, approach, included accordion, engagement, work, closing). Reuse Figma copy only where a service matches. | Owner |
 | 2026-12-10 | Include the Figma founder photo, bio and stats, marked unconfirmed (placeholder) | Owner |
 | 2026-12-11 | Remove the "Precision. Trust. Impact." brand line and the "Rubion Insights" newsletter card from the footer | Owner |
+| 2026-12-11 | No grid-line backgrounds anywhere; home solution cards keep the spotlight and arrow interactions without photos | Owner |
 
 ---
 
@@ -273,3 +274,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-09 | v0.3: added the motion and micro-interaction layer (§3a), the home page redesign, DM Serif Display Italic, and a footer brand line ("Precision. Trust. Impact." from Brand Guideline p2). |
 | 2026-12-10 | v0.4: Figma-inspired pass. Service pages rebuilt in the Figma Services layout (`src/content/service-pages.ts`); photo-banner `PageHero` on listing pages; About rebuilt (story, stats, mission/vision, founder, beliefs, values, process); home gains a landscape band, photo hover on solution cards, a case-study image and a photo CTA. New motion helpers: `data-reveal="clip"`, `.hero-zoom`, `.img-zoom`, `.acc` accordion, `.draw-line`. |
 | 2026-12-11 | Footer simplified: brand line and newsletter card removed; the newsletter test now runs on an article page. |
+| 2026-12-11 | Removed the `bg-grid` / `bg-grid-dark` backgrounds (home, page heroes, About, service pages, CTA band) and the hover photos on the home solution cards. |

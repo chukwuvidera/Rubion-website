@@ -47,7 +47,6 @@ export default function AboutPage() {
 
       {/* Header + story banner */}
       <section className="relative isolate overflow-hidden bg-pearl pt-10 pb-16 sm:pb-20">
-        <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-96" />
         <div className="container-page">
           <div className="load-in">
             <Breadcrumbs items={[{ name: "About", path: "/about" }]} />

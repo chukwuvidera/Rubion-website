@@ -259,7 +259,6 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
       <Section aria-labelledby="engage-title" className="pt-0 sm:pt-0 lg:pt-0">
         <div className="surface-dark relative isolate overflow-hidden rounded-[16px] bg-obsidian px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
           <Image src="/brand/bg-glow.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-right opacity-80" />
-          <div aria-hidden="true" className="bg-grid-dark absolute inset-0 -z-10" />
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p data-reveal="fade" className="font-mono text-overline font-medium tracking-[0.14em] text-champagne uppercase">
@@ -383,7 +382,6 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           data-reveal="scale"
           className="relative isolate overflow-hidden rounded-[16px] border border-champagne bg-white px-6 py-14 text-center shadow-[var(--shadow-card)] sm:px-12 sm:py-16"
         >
-          <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10 opacity-70" />
           <div aria-hidden="true" className="absolute -top-32 left-1/2 -z-10 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(242_212_200/0.9),transparent)]" />
           <h2 id="closing-title" className="mx-auto max-w-3xl font-display text-[2rem] leading-[1.12] text-obsidian sm:text-[2.75rem]">
             {page.closing.title}

@@ -32,7 +32,6 @@ export function PageHero({
   if (image) {
     return (
       <section className={cn("relative isolate overflow-hidden bg-pearl pt-8 pb-12 sm:pb-16", className)}>
-        <div aria-hidden="true" className="bg-grid absolute inset-x-0 top-0 -z-10 h-72" />
         <div className="container-page">
           <div className="load-in">
             <Breadcrumbs items={crumbs} />
@@ -84,7 +83,6 @@ export function PageHero({
 
   return (
     <section className={cn("relative isolate overflow-hidden border-b border-mist bg-pearl pt-10 pb-16 sm:pt-12 sm:pb-20", className)}>
-      <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         className="glow-drift absolute -top-40 -right-40 -z-10 size-[36rem] rounded-full bg-[radial-gradient(circle,rgb(234_62_87/0.16),transparent_65%)] blur-2xl"

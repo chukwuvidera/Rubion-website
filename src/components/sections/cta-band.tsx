@@ -47,7 +47,6 @@ export function CtaBand({
       ) : (
         <Image src="/brand/bg-glow.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-bottom opacity-90" />
       )}
-      <div aria-hidden="true" className="bg-grid-dark absolute inset-0 -z-10" />
       <div
         aria-hidden="true"
         data-parallax="0.18"

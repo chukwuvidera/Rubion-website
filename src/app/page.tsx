@@ -19,7 +19,6 @@ import { getArmName } from "@/content/solutions";
 import { showPlaceholders, visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
 import { photos } from "@/content/images";
-import { servicePages } from "@/content/service-pages";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -63,7 +62,6 @@ export default function HomePage() {
 
       {/* 1 — Hero ------------------------------------------------------------ */}
       <section className="relative isolate overflow-hidden bg-pearl">
-        <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
         <div
           aria-hidden="true"
           className="glow-drift absolute -top-48 -right-32 -z-10 size-[44rem] rounded-full bg-[radial-gradient(circle,rgb(234_62_87/0.22),rgb(242_212_200/0.35)_40%,transparent_70%)] blur-2xl"
@@ -194,7 +192,6 @@ export default function HomePage() {
 
       {/* 4 — Solutions (dark, spotlight cards) ------------------------------------ */}
       <section aria-labelledby="solutions-title" className="relative isolate overflow-hidden bg-obsidian surface-dark">
-        <div aria-hidden="true" className="bg-grid-dark absolute inset-0 -z-10" />
         <div
           aria-hidden="true"
           className="glow-drift absolute -bottom-64 -left-40 -z-10 size-[48rem] rounded-full bg-[radial-gradient(circle,rgb(196_30_58/0.28),transparent_65%)] blur-3xl"
@@ -228,15 +225,8 @@ export default function HomePage() {
               <li key={arm.slug} className="bg-obsidian">
                 <div
                   data-spotlight=""
-                  className="group relative isolate flex h-full flex-col overflow-hidden p-8 [--spot:rgb(234_62_87/0.16)] sm:p-10"
+                  className="group relative flex h-full flex-col p-8 [--spot:rgb(234_62_87/0.16)] sm:p-10"
                 >
-                  <Image
-                    src={photos[servicePages[arm.slug]?.images.hero ?? "staircase"].src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="-z-10 scale-110 object-cover opacity-0 transition-[opacity,transform] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 group-hover:opacity-25 group-focus-within:opacity-25"
-                  />
                   <div className="flex items-start justify-between">
                     <FeatureIcon
                       name={arm.icon}
@@ -412,7 +402,6 @@ export default function HomePage() {
 
       {/* 8 — Products and platforms ----------------------------------------------- */}
       <section aria-labelledby="products-title" className="relative isolate overflow-hidden bg-midnight surface-dark">
-        <div aria-hidden="true" className="bg-grid-dark absolute inset-0 -z-10" />
         <div
           aria-hidden="true"
           data-parallax="0.12"
