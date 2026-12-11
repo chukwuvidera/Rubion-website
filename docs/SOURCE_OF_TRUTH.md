@@ -167,6 +167,8 @@ Primary navigation: Solutions (menu of six), Products, Industries, Case Studies,
 ## 6. Forms and integrations (PRD §4)
 
 Eight form types are defined in `src/forms/definitions.ts`: consulting, demo, product interest, partnership, training, newsletter, general and job. The newsletter signup appears on article pages only; the owner removed it from the footer on 2026-12-11.
+
+**Engagement dialog (owner, 2026-12-11).** Every "Request engagement" button (and any link to `/contact#consulting`, `ENGAGEMENT_HREF` in `src/lib/engagement.ts`) opens the consulting form in a modal `<dialog>` with an overlay (`src/components/forms/engagement-dialog.tsx`, mounted in the root layout). Service pages pass `data-service` to pre-select the service. Service pages no longer have an inline inquiry form. Without JS, and on the contact page itself, the link goes to the inline consulting form on /contact.
 - The client and server share one Zod schema.
 - Required fields carry an asterisk with screen-reader text.
 - Errors use `aria-describedby`, and focus moves to the first invalid field.
@@ -262,6 +264,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-10 | Include the Figma founder photo, bio and stats, marked unconfirmed (placeholder) | Owner |
 | 2026-12-11 | Remove the "Precision. Trust. Impact." brand line and the "Rubion Insights" newsletter card from the footer | Owner |
 | 2026-12-11 | No grid-line backgrounds anywhere; home solution cards keep the spotlight and arrow interactions without photos | Owner |
+| 2026-12-11 | "Request a Consulting Engagement" becomes "Request engagement"; its form opens in a modal with an overlay instead of sitting at the bottom of service pages | Owner |
 
 ---
 
@@ -275,3 +278,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-10 | v0.4: Figma-inspired pass. Service pages rebuilt in the Figma Services layout (`src/content/service-pages.ts`); photo-banner `PageHero` on listing pages; About rebuilt (story, stats, mission/vision, founder, beliefs, values, process); home gains a landscape band, photo hover on solution cards, a case-study image and a photo CTA. New motion helpers: `data-reveal="clip"`, `.hero-zoom`, `.img-zoom`, `.acc` accordion, `.draw-line`. |
 | 2026-12-11 | Footer simplified: brand line and newsletter card removed; the newsletter test now runs on an article page. |
 | 2026-12-11 | Removed the `bg-grid` / `bg-grid-dark` backgrounds (home, page heroes, About, service pages, CTA band) and the hover photos on the home solution cards. |
+| 2026-12-11 | Renamed the consulting button to "Request engagement"; added the engagement dialog and removed the inline inquiry form from the five service pages. |

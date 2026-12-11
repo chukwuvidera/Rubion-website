@@ -24,7 +24,7 @@ export default function SolutionsPage() {
         overline="Solutions & services"
         title="One partner across the technology lifecycle"
         intro="Rubion’s six service arms cover planning, securing, equipping, skilling and running the technology your organisation depends on. Use them individually or together."
-        actions={<ButtonLink href="/contact#consulting" variant="onDark" arrow>Request a Consulting Engagement</ButtonLink>}
+        actions={<ButtonLink href="/contact#consulting" variant="onDark" arrow>Request engagement</ButtonLink>}
       />
 
       <Section aria-labelledby="arms-title">
@@ -67,7 +67,7 @@ export default function SolutionsPage() {
       <CtaBand
         title="Not sure which service fits?"
         text="Describe the challenge you are facing and we will recommend the right combination of services."
-        primary={{ label: "Request a Consulting Engagement", href: "/contact#consulting" }}
+        primary={{ label: "Request engagement", href: "/contact#consulting" }}
         secondary={{ label: "View Case Studies", href: "/case-studies" }}
       />
     </>

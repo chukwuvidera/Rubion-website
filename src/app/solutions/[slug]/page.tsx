@@ -8,7 +8,7 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { PlaceholderTag } from "@/components/ui/placeholder";
 import { ArticleCard, CaseStudyCard } from "@/components/sections/cards";
-import { FormSection } from "@/components/sections/form-section";
+import { ENGAGEMENT_HREF } from "@/lib/engagement";
 import { Accent, AccentDark, ScrubText } from "@/components/motion/text";
 import { JsonLd } from "@/components/seo/json-ld";
 import { engagementModelInfo, getSolution, solutionPages, solutions } from "@/content/solutions";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/solutions/[slug]"
  * Service page, laid out after the Services frames in the owner's Rubion Figma
  * file: photo banner, problem and promise statements, overview, audience,
  * approach, what's included (accordion), engagement process, case study,
- * closing call to action, then the inquiry form (PRD §5.2).
+ * closing call to action (PRD §5.2). The inquiry form opens in the engagement dialog.
  */
 export default async function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {
   const { slug } = await params;
@@ -79,7 +79,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
         intro={arm.hero.headline}
         actions={
           <>
-            <ButtonLink href="#inquiry" variant="onDark" arrow data-magnetic="0.25">
+            <ButtonLink href={ENGAGEMENT_HREF} data-service={arm.name} variant="onDark" arrow data-magnetic="0.25">
               {arm.inquiryCta}
             </ButtonLink>
             <ButtonLink href="/case-studies" variant="onDarkOutline" data-magnetic="0.25">
@@ -110,7 +110,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
               {page.promise}
             </p>
             <div data-reveal className="mt-10 flex flex-wrap gap-3 sm:justify-end" style={{ "--d": 2 } as React.CSSProperties}>
-              <ButtonLink href="#inquiry" arrow data-magnetic="0.25">
+              <ButtonLink href={ENGAGEMENT_HREF} data-service={arm.name} arrow data-magnetic="0.25">
                 Start a project
               </ButtonLink>
               <ButtonLink href="/contact" variant="secondary" data-magnetic="0.25">
@@ -388,7 +388,7 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-lead text-steel">{page.closing.text}</p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="#inquiry" arrow data-magnetic="0.25">
+            <ButtonLink href={ENGAGEMENT_HREF} data-service={arm.name} arrow data-magnetic="0.25">
               {arm.inquiryCta}
             </ButtonLink>
             {site.companyProfileUrl ? (
@@ -427,15 +427,6 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           </nav>
         </div>
       </Section>
-
-      <FormSection
-        id="inquiry"
-        tone="pearl"
-        title={arm.inquiryCta}
-        intro={<p>Tell us about your organisation and objectives. The right Rubion specialists will respond with next steps.</p>}
-        formId="consulting"
-        formProps={{ defaultValues: { serviceInterest: arm.name } }}
-      />
     </>
   );
 }

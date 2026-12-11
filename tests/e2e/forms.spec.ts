@@ -19,7 +19,9 @@ test.describe("consulting inquiry form", () => {
 
   test("submits and shows a confirmation", async ({ page }) => {
     await page.goto("/solutions/cybersecurity-cloud");
-    const form = page.locator("#inquiry");
+    await page.getByRole("link", { name: "Start a project" }).click();
+    const form = page.getByRole("dialog", { name: "Request engagement" });
+    await expect(form).toBeVisible();
     await expect(form.getByLabel(/Service of interest/)).toHaveValue("Cybersecurity & Cloud Infrastructure");
     await form.getByLabel(/Full name/).fill("Test Person");
     await form.getByLabel(/Job title/).fill("IT Manager");
@@ -33,6 +35,27 @@ test.describe("consulting inquiry form", () => {
     await form.getByRole("button", { name: "Send inquiry" }).click();
     await expect(form.getByRole("heading", { name: /your inquiry has been sent/ })).toBeFocused();
   });
+});
+
+test("Request engagement opens the form in a dialog and closes back to the button", async ({ page }) => {
+  await page.goto("/");
+  const button = page.getByRole("main").getByRole("link", { name: "Request engagement" }).first();
+  await button.click();
+  const dialog = page.getByRole("dialog", { name: "Request engagement" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/); // stays on the page
+  await expect(dialog.getByLabel(/Full name/)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(dialog).toBeHidden();
+});
+
+test("service pages have no inline inquiry form", async ({ page }) => {
+  await page.goto("/solutions/cybersecurity-cloud");
+  await expect(page.locator("#inquiry")).toHaveCount(0);
 });
 
 test("newsletter rejects an invalid email", async ({ page }) => {

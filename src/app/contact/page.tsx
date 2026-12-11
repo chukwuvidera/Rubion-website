@@ -71,7 +71,7 @@ export default function ContactPage() {
           <div className="space-y-12 lg:col-span-8">
             <section id="consulting" aria-labelledby="consulting-title" className="scroll-mt-28 rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)] sm:p-8">
               <h2 id="consulting-title" className="font-display text-h2 text-obsidian">
-                Request a Consulting Engagement
+                Request engagement
               </h2>
               <p className="mt-2 mb-6 text-steel">For enterprise and government projects across any of our service arms.</p>
               <LeadForm formId="consulting" />

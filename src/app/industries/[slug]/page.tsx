@@ -43,7 +43,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
         overline="Industries"
         title={`Technology for ${industry.name}`}
         intro={industry.summary}
-        actions={<ButtonLink href="/contact#consulting">Request a Consulting Engagement</ButtonLink>}
+        actions={<ButtonLink href="/contact#consulting">Request engagement</ButtonLink>}
         aside={
           <div className="hidden justify-center lg:flex">
             <span className="bob flex size-44 items-center justify-center rounded-full bg-white shadow-[var(--shadow-card-hover)] ring-8 ring-white/60">
@@ -88,7 +88,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
       <CtaBand
         title={`Discuss your ${industry.name.toLowerCase()} requirements`}
         text="Tell us about your organisation and objectives. The right Rubion team will respond."
-        primary={{ label: "Request a Consulting Engagement", href: "/contact#consulting" }}
+        primary={{ label: "Request engagement", href: "/contact#consulting" }}
         secondary={{ label: "View Case Studies", href: "/case-studies" }}
       />
     </>

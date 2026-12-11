@@ -67,7 +67,7 @@ export default function CaseStudiesPage() {
       <CtaBand
         title="Facing a similar challenge?"
         text="Tell us what you are working on and we will share how Rubion can help."
-        primary={{ label: "Request a Consulting Engagement", href: "/contact#consulting" }}
+        primary={{ label: "Request engagement", href: "/contact#consulting" }}
       />
     </>
   );

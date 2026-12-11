@@ -83,7 +83,7 @@ export const solutions: ServiceArm[] = [
     methodology: defaultMethodology,
     engagementModels: ["retainer", "project", "staff-augmentation"],
     relatedIndustries: ["finance-banking", "public-sector", "education"],
-    inquiryCta: "Request a Consulting Engagement",
+    inquiryCta: "Request engagement",
     seo: {
       title: "Enterprise IT Consulting & Digital Transformation",
       description:
@@ -126,7 +126,7 @@ export const solutions: ServiceArm[] = [
     methodology: defaultMethodology,
     engagementModels: ["project", "retainer"],
     relatedIndustries: ["public-sector", "education"],
-    inquiryCta: "Request a Consulting Engagement",
+    inquiryCta: "Request engagement",
     seo: {
       title: "Government Technology Solutions",
       description:
@@ -169,7 +169,7 @@ export const solutions: ServiceArm[] = [
     methodology: defaultMethodology,
     engagementModels: ["project", "retainer", "staff-augmentation"],
     relatedIndustries: ["finance-banking", "public-sector"],
-    inquiryCta: "Request a Consulting Engagement",
+    inquiryCta: "Request engagement",
     seo: {
       title: "Cybersecurity & Cloud Infrastructure",
       description:
@@ -212,7 +212,7 @@ export const solutions: ServiceArm[] = [
     methodology: defaultMethodology,
     engagementModels: ["project"],
     relatedIndustries: ["finance-banking", "public-sector", "education"],
-    inquiryCta: "Request a Consulting Engagement",
+    inquiryCta: "Request engagement",
     seo: {
       title: "Technology Distribution & Partnerships",
       description:
@@ -255,7 +255,7 @@ export const solutions: ServiceArm[] = [
     methodology: defaultMethodology,
     engagementModels: ["project", "retainer"],
     relatedIndustries: ["education", "public-sector", "finance-banking"],
-    inquiryCta: "Request a Consulting Engagement",
+    inquiryCta: "Request engagement",
     seo: {
       title: "Training, Workshops & Capacity Building",
       description:

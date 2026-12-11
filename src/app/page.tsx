@@ -86,7 +86,7 @@ export default function HomePage() {
             </p>
             <div className="load-in mt-10 flex flex-wrap gap-3" style={delay(800)}>
               <ButtonLink href="/contact#consulting" arrow data-magnetic="0.3">
-                Request a Consulting Engagement
+                Request engagement
               </ButtonLink>
               <ButtonLink href="/solutions" variant="secondary" data-magnetic="0.3">
                 Explore Solutions
@@ -558,7 +558,7 @@ export default function HomePage() {
           </>
         }
         text="Tell us about your objectives — an enterprise project, an institutional programme or a partnership — and the right Rubion team will respond."
-        primary={{ label: "Request a Consulting Engagement", href: "/contact#consulting" }}
+        primary={{ label: "Request engagement", href: "/contact#consulting" }}
         secondary={{ label: "Become a Channel Partner", href: "/partnerships#inquiry" }}
       />
     </>

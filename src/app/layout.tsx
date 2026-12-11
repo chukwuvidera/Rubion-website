@@ -4,6 +4,7 @@ import { SiteHeader, SkipLink } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { ConsentAndAnalytics } from "@/components/analytics/consent-and-analytics";
 import { MotionController } from "@/components/motion/motion-controller";
+import { EngagementDialog } from "@/components/forms/engagement-dialog";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <SiteFooter />
+        <EngagementDialog />
         <ConsentAndAnalytics />
         <MotionController />
       </body>

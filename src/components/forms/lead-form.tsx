@@ -124,6 +124,7 @@ export function LeadForm({ formId, options, defaultValues, hidden = [], compact,
     return (
       <div
         role="status"
+        data-form-success=""
         className={cn("rounded-[var(--radius-card)] border border-success/30 bg-success-bg p-6", className)}
       >
         <div className="flex items-start gap-3">

@@ -56,7 +56,7 @@ export default function IndustriesPage() {
       <CtaBand
         title="Discuss a sector-specific requirement"
         text="Tell us about your organisation’s context and we will show how Rubion can help."
-        primary={{ label: "Request a Consulting Engagement", href: "/contact#consulting" }}
+        primary={{ label: "Request engagement", href: "/contact#consulting" }}
       />
     </>
   );
