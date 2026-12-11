@@ -4,7 +4,6 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { FeatureIcon } from "@/components/ui/icon";
-import { PlaceholderTag } from "@/components/ui/placeholder";
 import { CourseCard } from "@/components/sections/cards";
 import { FilterGrid } from "@/components/sections/filter-grid";
 import { FormSection } from "@/components/sections/form-section";
@@ -85,7 +84,6 @@ export default function TrainingPage() {
                 </time>
                 <span className="text-charcoal">{w.title}</span>
                 <span className="text-steel">{w.location}</span>
-                {w.status === "placeholder" ? <PlaceholderTag /> : null}
               </li>
             ))}
           </ul>

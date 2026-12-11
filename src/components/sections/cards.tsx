@@ -1,6 +1,5 @@
 import { Card, CardLink, CardMore } from "@/components/ui/card";
 import { FeatureIcon } from "@/components/ui/icon";
-import { PlaceholderTag } from "@/components/ui/placeholder";
 import { getArmName } from "@/content/solutions";
 import { getIndustryName } from "@/content/industries";
 import type { Article, CaseStudy, Course, Industry, Job, ServiceArm } from "@/types/content";
@@ -29,7 +28,6 @@ export function CaseStudyCard({ study, as: H = "h3" }: { study: CaseStudy; as?: 
         <span className="rounded-full bg-mist px-3 py-1 text-caption font-medium text-charcoal">
           {getIndustryName(study.industry)}
         </span>
-        {study.status === "placeholder" ? <PlaceholderTag /> : null}
       </div>
       <H className="mt-4 text-h3 leading-snug font-semibold text-obsidian">
         <CardLink href={`/case-studies/${study.slug}`}>{study.title}</CardLink>
@@ -52,7 +50,6 @@ export function ArticleCard({ article, as: H = "h3" }: { article: Article; as?: 
         <span className="font-semibold text-ruby">{article.category}</span>
         <span aria-hidden="true">·</span>
         <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-        {article.status === "placeholder" ? <PlaceholderTag className="ml-auto" /> : null}
       </div>
       <H className="mt-3 text-h3 leading-snug font-semibold text-obsidian">
         <CardLink href={`/insights/${article.slug}`}>{article.title}</CardLink>
@@ -81,7 +78,6 @@ export function CourseCard({ course, as: H = "h3" }: { course: Course; as?: Head
     <Card className="h-full">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-mist px-3 py-1 text-caption font-medium text-charcoal">{course.category}</span>
-        {course.status === "placeholder" ? <PlaceholderTag /> : null}
       </div>
       <H className="mt-4 text-h3 leading-snug font-semibold text-obsidian">
         <CardLink href={`/training/${course.slug}`}>{course.title}</CardLink>
@@ -107,7 +103,6 @@ export function JobCard({ job, as: H = "h3" }: { job: Job; as?: HeadingLevel }) 
     <Card className="h-full">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-mist px-3 py-1 text-caption font-medium text-charcoal">{job.department}</span>
-        {job.status === "placeholder" ? <PlaceholderTag /> : null}
       </div>
       <H className="mt-4 text-h3 leading-snug font-semibold text-obsidian">
         <CardLink href={`/careers/${job.slug}`}>{job.title}</CardLink>

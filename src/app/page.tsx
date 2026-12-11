@@ -5,7 +5,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { FeatureIcon } from "@/components/ui/icon";
-import { PlaceholderBlock, PlaceholderTag } from "@/components/ui/placeholder";
+import { PlaceholderBlock } from "@/components/ui/placeholder";
 import { ArticleCard, IndustryCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { GemMark } from "@/components/brand/gem-mark";
@@ -312,7 +312,6 @@ export default function HomePage() {
               <p data-reveal className="mt-3 text-caption text-steel">
                 {getIndustryName(featured.industry)} · {getArmName(featured.serviceArm)}
               </p>
-              {featured.status === "placeholder" ? <PlaceholderTag className="mt-4" /> : null}
               <div data-reveal className="mt-8 flex flex-wrap items-center gap-5">
                 <ButtonLink href={`/case-studies/${featured.slug}`} variant="secondary" arrow>
                   Read the case study

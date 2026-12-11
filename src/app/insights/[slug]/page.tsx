@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { ImagePlaceholder, PlaceholderTag } from "@/components/ui/placeholder";
+import { ImagePlaceholder } from "@/components/ui/placeholder";
 import { ArticleCard } from "@/components/sections/cards";
 import { LeadForm } from "@/components/forms/lead-form";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -88,7 +88,6 @@ export default async function ArticlePage({ params }: PageProps<"/insights/[slug
         intro={
           <>
             <p>{article.excerpt}</p>
-            {isPlaceholder(article) ? <PlaceholderTag className="mt-4" /> : null}
           </>
         }
       />

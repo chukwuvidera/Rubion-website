@@ -1,23 +1,5 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Visible marker for content Rubion has not supplied yet. It is deliberately
- * obvious so placeholders are never mistaken for real company facts.
- * Run `npm run content:audit` to list every placeholder before launch.
- */
-export function PlaceholderTag({ className, children = "Placeholder" }: { className?: string; children?: React.ReactNode }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-full border border-dashed border-steel bg-white px-2.5 py-0.5 font-mono text-[0.75rem] font-medium tracking-wide text-steel uppercase",
-        className,
-      )}
-    >
-      {children}
-    </span>
-  );
-}
-
 export function PlaceholderBlock({
   title,
   children,
@@ -34,8 +16,7 @@ export function PlaceholderBlock({
         className,
       )}
     >
-      <PlaceholderTag />
-      <p className="mt-3 font-semibold text-charcoal">{title}</p>
+      <p className="font-semibold text-charcoal">{title}</p>
       {children ? <div className="mt-2 text-caption">{children}</div> : null}
     </div>
   );

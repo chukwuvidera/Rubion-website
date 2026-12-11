@@ -6,7 +6,7 @@ Read `docs/SOURCE_OF_TRUTH.md` first. When something is decided, update its Deci
 Rubion Technologies Ltd is a Nigerian full-spectrum ICT company. This repository is its corporate marketing and lead-generation site. Stack: Next.js 16 App Router (Cache Components), React 19, TypeScript strict, Tailwind v4, RHF + Zod.
 
 ## Hard rules
-- **Never invent company facts.** That covers history, dates, clients, partners, logos, certifications, metrics, testimonials, prices, products, case studies, bios and addresses. Use a `status: "placeholder"` entry with `[bracketed]` text, and run `npm run content:audit`.
+- **Never invent company facts.** That covers history, dates, clients, partners, logos, certifications, metrics, testimonials, prices, products, case studies, bios and addresses. Use a `status: "placeholder"` entry with `[bracketed]` text, and run `npm run content:audit`. Placeholders carry no visible badge (owner, 2026-12-11), so the audit is the only list of what still needs confirming.
 - Do **not** commit the PRD, the Brand Identity System, the Brand Guideline or the build brief. The PRD is confidential and this repo is currently public.
 - Owner-confirmed facts:
   - Founder: **Praise Kelechi O.**

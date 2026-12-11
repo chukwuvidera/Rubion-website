@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { ImagePlaceholder, PlaceholderTag } from "@/components/ui/placeholder";
+import { ImagePlaceholder } from "@/components/ui/placeholder";
 import { CaseStudyCard } from "@/components/sections/cards";
 import { CtaBand } from "@/components/sections/cta-band";
 import { caseStudies } from "@/content/collections";
@@ -56,7 +56,6 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
           <>
             <p>{study.summary}</p>
             <p className="mt-3 text-caption">Client: {study.clientLabel}</p>
-            {isPlaceholder(study) ? <PlaceholderTag className="mt-4" /> : null}
           </>
         }
       />

@@ -4,7 +4,6 @@ import { Envelope, Phone } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/content/site";
 import { footerNav, legalNav } from "@/content/navigation";
 import { CookieSettingsButton } from "@/components/analytics/consent-and-analytics";
-import { PlaceholderTag } from "@/components/ui/placeholder";
 import { showPlaceholders } from "@/lib/placeholders";
 
 async function CopyrightYear() {
@@ -51,7 +50,6 @@ export function SiteFooter() {
             </ul>
           ) : showPlaceholders ? (
             <p className="mt-6 flex flex-wrap items-center gap-2 text-caption text-pearl/75">
-              <PlaceholderTag className="border-pearl/50 bg-transparent text-pearl/80" />
               LinkedIn, X, Facebook and YouTube links — awaiting profile URLs
             </p>
           ) : null}

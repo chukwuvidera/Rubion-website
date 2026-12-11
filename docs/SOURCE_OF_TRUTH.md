@@ -136,7 +136,7 @@ Type-scale change for impact (owner request): the home display H1 goes up to 84p
 - `src/assets/images/*.jpg`: 19 photographs exported from the owner's Figma file (2026-12-10), resized to 1920px wide, JPEG q80. Alt text and focal points live in `src/content/images.ts`; pages refer to them by name (`photos.coast`, etc.).
   - Service heroes / overview / audience images are mapped per service in `src/content/service-pages.ts`.
   - Listing heroes: solutions→smoke, industries→townAerial, training→hill, partnerships→bridge, careers→parkPath, products→staircase, insights→telescope, case-studies→poleCamera.
-  - `founder.jpg` is the Figma portrait. It is shown on /about tagged "to confirm" (placeholder status).
+  - `founder.jpg` is the Figma portrait. It is shown on /about with placeholder status (no visible badge since 2026-12-11).
   - **Not imported from Figma:** third-party brand logos (no written permission), template/stock thumbnails unrelated to Rubion, and the metrics shown in the frames.
 - Still needed: confirmation that the Figma photography is licensed for web use, product screenshots, partner logos (with permission) and approved team portraits.
 
@@ -187,7 +187,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 ## 7. Content governance
 
 - **Never invent** history, dates, clients, partners, logos, certifications, metrics, testimonials, prices, products, case studies, bios or addresses.
-- Each content entry has a `status` of `approved`, `draft` or `placeholder`. Placeholder text is in `[square brackets]` and carries a visible **PLACEHOLDER** tag.
+- Each content entry has a `status` of `approved`, `draft` or `placeholder`. Placeholder text is in `[square brackets]`. The visible PLACEHOLDER / "to confirm" badges were removed at the owner's request on 2026-12-11, so `npm run content:audit` (and the `status` field) is now the only record of what still needs confirming.
 - `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false`:
   - hides placeholder collection entries and placeholder blocks;
   - makes placeholder detail pages return 404;
@@ -265,6 +265,7 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | Remove the "Precision. Trust. Impact." brand line and the "Rubion Insights" newsletter card from the footer | Owner |
 | 2026-12-11 | No grid-line backgrounds anywhere; home solution cards keep the spotlight and arrow interactions without photos | Owner |
 | 2026-12-11 | "Request a Consulting Engagement" becomes "Request engagement"; its form opens in a modal with an overlay instead of sitting at the bottom of service pages | Owner |
+| 2026-12-11 | Remove all visible placeholder badges. Placeholder content itself stays (and still hides when `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false`). | Owner |
 
 ---
 
@@ -281,3 +282,4 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | Renamed the consulting button to "Request engagement"; added the engagement dialog and removed the inline inquiry form from the five service pages. |
 | 2026-12-11 | Removed the short dash before section overlines (e.g. "Who we are") in `SectionHeading`, `PageHero` and the home page (owner request). |
 | 2026-12-11 | "What's included" accordions on service pages open one group at a time (`<details name>`, with a fallback in `MotionController` for older browsers). The site has no other accordions; the desktop menus already open one at a time. |
+| 2026-12-11 | Removed the `PlaceholderTag` badge component and all 30 of its uses (including the badge inside `PlaceholderBlock`). |

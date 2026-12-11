@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { PlaceholderTag } from "@/components/ui/placeholder";
 import { FormSection } from "@/components/sections/form-section";
 import { JsonLd } from "@/components/seo/json-ld";
 import { jobs } from "@/content/collections";
@@ -64,7 +63,6 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
         intro={
           <>
             <p>{job.summary}</p>
-            {isPlaceholder(job) ? <PlaceholderTag className="mt-4" /> : null}
           </>
         }
         actions={<ButtonLink href="#apply">Apply for this role</ButtonLink>}

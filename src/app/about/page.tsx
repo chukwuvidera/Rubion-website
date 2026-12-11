@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
 import { FeatureIcon } from "@/components/ui/icon";
-import { ImagePlaceholder, PlaceholderBlock, PlaceholderTag } from "@/components/ui/placeholder";
+import { ImagePlaceholder, PlaceholderBlock } from "@/components/ui/placeholder";
 import { CtaBand } from "@/components/sections/cta-band";
 import { GemMark } from "@/components/brand/gem-mark";
 import { Accent, AccentDark, SplitWords } from "@/components/motion/text";
@@ -111,11 +111,6 @@ export default function AboutPage() {
                 </div>
               ))}
             </dl>
-            {about.stats.status === "placeholder" ? (
-              <p className="mt-6 text-center">
-                <PlaceholderTag>Figures to confirm</PlaceholderTag>
-              </p>
-            ) : null}
           </div>
         </section>
       ) : null}
@@ -178,7 +173,6 @@ export default function AboutPage() {
                   <h3 className="font-display text-[1.875rem] leading-tight text-obsidian">{m.name}</h3>
                   <p className="mt-1 text-caption font-semibold text-ruby">{m.role}</p>
                   <p className="mt-5 text-lead text-charcoal">{m.bio}</p>
-                  {m.status === "placeholder" ? <PlaceholderTag className="mt-4">Photo and bio to confirm</PlaceholderTag> : null}
                   {m.linkedin ? (
                     <a href={m.linkedin} className="mt-5 inline-flex min-h-11 items-center gap-2 text-caption font-semibold text-ruby hover:underline">
                       <LinkedinLogo size={22} aria-hidden="true" /> LinkedIn profile<span className="sr-only"> for {m.name}</span>

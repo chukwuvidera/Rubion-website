@@ -6,7 +6,6 @@ import { CaretDown, CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { PlaceholderTag } from "@/components/ui/placeholder";
 import { ArticleCard, CaseStudyCard } from "@/components/sections/cards";
 import { ENGAGEMENT_HREF } from "@/lib/engagement";
 import { Accent, AccentDark, ScrubText } from "@/components/motion/text";
@@ -16,7 +15,7 @@ import { servicePages } from "@/content/service-pages";
 import { photos } from "@/content/images";
 import { getIndustry } from "@/content/industries";
 import { articles, caseStudies } from "@/content/collections";
-import { showPlaceholders, visible } from "@/lib/placeholders";
+import { visible } from "@/lib/placeholders";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 import { site } from "@/content/site";
 
@@ -226,11 +225,6 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
           title={<>What’s <Accent>included</Accent></>}
           intro={page.included.intro}
         />
-        {page.included.status === "placeholder" && showPlaceholders ? (
-          <p className="mt-4 text-center">
-            <PlaceholderTag>Scope to confirm</PlaceholderTag>
-          </p>
-        ) : null}
         <div data-stagger className="mx-auto mt-12 max-w-3xl border-t border-steel/20">
           {page.included.groups.map((group, i) => (
             <details key={group.title} name="included" className="acc group border-b border-steel/20" open={i === 0}>
@@ -323,9 +317,6 @@ export default async function SolutionPage({ params }: PageProps<"/solutions/[sl
                 <span className="rounded-full bg-pearl/10 px-3 py-1 text-caption font-medium text-pearl">
                   {getIndustry(featured.industry)?.name ?? featured.industry}
                 </span>
-                {featured.status === "placeholder" && showPlaceholders ? (
-                  <PlaceholderTag className="border-pearl/50 bg-transparent text-pearl/85" />
-                ) : null}
               </div>
               <h3 className="mt-5 font-display text-[1.75rem] leading-[1.15] text-pearl sm:text-[2.25rem]">{featured.title}</h3>
               <p className="mt-4 text-pearl/80">{featured.summary}</p>

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Card, CardLink, CardMore } from "@/components/ui/card";
-import { PlaceholderTag } from "@/components/ui/placeholder";
 import { FormSection } from "@/components/sections/form-section";
 import { products } from "@/content/collections";
 import { visible } from "@/lib/placeholders";
@@ -41,7 +40,6 @@ export default function ProductsPage() {
                     <span className="rounded-full bg-mist px-3 py-1 text-caption font-medium text-charcoal">
                       {lifecycleLabel[p.lifecycle]}
                     </span>
-                    {p.status === "placeholder" ? <PlaceholderTag /> : null}
                   </div>
                   <h3 className="mt-4 text-h3 font-semibold text-obsidian">
                     <CardLink href={`/products/${p.slug}`}>{p.name}</CardLink>

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { ImagePlaceholder, PlaceholderTag } from "@/components/ui/placeholder";
+import { ImagePlaceholder } from "@/components/ui/placeholder";
 import { FormSection } from "@/components/sections/form-section";
 import { products } from "@/content/collections";
 import { isPlaceholder, staticSlugs, visible } from "@/lib/placeholders";
@@ -31,7 +31,6 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
-  const placeholder = isPlaceholder(product);
 
   return (
     <>
@@ -45,7 +44,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         intro={
           <>
             <p>{product.tagline}</p>
-            {placeholder ? <PlaceholderTag className="mt-4" /> : null}
           </>
         }
         actions={

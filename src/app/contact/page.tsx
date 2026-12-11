@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Envelope, Globe, MapPin, Phone, Clock } from "@phosphor-icons/react/dist/ssr";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section, SectionHeading } from "@/components/ui/section";
-import { PlaceholderTag } from "@/components/ui/placeholder";
 import { LeadForm } from "@/components/forms/lead-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { site } from "@/content/site";
@@ -108,12 +107,12 @@ export default function ContactPage() {
                   </li>
                   <li className="flex gap-3">
                     <MapPin size={22} aria-hidden="true" className="shrink-0 text-ruby" />
-                    {site.contact.address ?? (showPlaceholders ? <span>Office address <PlaceholderTag className="ml-1">To confirm</PlaceholderTag></span> : "Nigeria")}
+                    {site.contact.address ?? (showPlaceholders ? <span>Office address</span> : "Nigeria")}
                   </li>
                   {site.contact.hours || showPlaceholders ? (
                     <li className="flex gap-3">
                       <Clock size={22} aria-hidden="true" className="shrink-0 text-ruby" />
-                      {site.contact.hours ?? <span>Office hours <PlaceholderTag className="ml-1">To confirm</PlaceholderTag></span>}
+                      {site.contact.hours ?? <span>Office hours</span>}
                     </li>
                   ) : null}
                 </ul>
@@ -129,7 +128,6 @@ export default function ContactPage() {
                 />
               ) : showPlaceholders ? (
                 <div className="rounded-[var(--radius-card)] border-2 border-dashed border-steel/40 bg-mist p-6 text-caption text-steel">
-                  <PlaceholderTag />
                   <p className="mt-2">A Google Maps embed appears here once the office address is confirmed.</p>
                 </div>
               ) : null}
@@ -152,7 +150,6 @@ export default function ContactPage() {
                 ) : (
                   <p className="mt-2 text-caption text-steel">
                     {site.social.map((s) => s.name).join(", ")}{" "}
-                    <PlaceholderTag className="ml-1">Links to confirm</PlaceholderTag>
                   </p>
                 )}
               </div>
