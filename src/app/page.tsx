@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
 import { LeadForm } from "@/components/forms/lead-form";
 import { HomeCarousel } from "@/components/sections/home-carousel";
+import { ServicePhotoCard } from "@/components/sections/cards";
 import { SplitWords } from "@/components/motion/text";
 import { JsonLd, organizationJsonLd } from "@/components/seo/json-ld";
 import {
@@ -16,7 +17,8 @@ import {
   type HomeService,
 } from "@/content/home";
 import { photos } from "@/content/images";
-import { solutionPages } from "@/content/solutions";
+import { CtaBand } from "@/components/sections/cta-band";
+import { figmaServices } from "@/content/services";
 import { ENGAGEMENT_HREF } from "@/lib/engagement";
 import { visible } from "@/lib/placeholders";
 import { pageMetadata } from "@/lib/seo";
@@ -40,16 +42,14 @@ const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as React.CSSProperties;
  * Copy lives in src/content/home.ts.
  */
 export default function HomePage() {
-  // The four Figma services are placeholder copy. Without placeholders, the confirmed service arms stand in.
-  const figmaServices = visible(homeServices);
-  const services: HomeService[] = figmaServices.length
-    ? figmaServices
-    : solutionPages.slice(0, 4).map((s) => ({
-        eyebrow: "Solutions",
-        title: s.shortName,
-        text: s.summary,
-        href: s.href,
-        photo: photos.tree,
+  // The Figma card descriptions are placeholder copy. Without placeholders, each card uses
+  // its service page's own summary (draft copy from the Figma Services frames).
+  const cards = visible(homeServices);
+  const services: HomeService[] = cards.length
+    ? cards
+    : homeServices.map((card) => ({
+        ...card,
+        text: figmaServices.find((s) => s.href === card.href)?.summary ?? card.text,
         status: "draft",
       }));
   const figures = visible([homeFigures])[0];
@@ -168,25 +168,9 @@ export default function HomePage() {
           />
           <ul data-stagger className="mx-auto mt-14 grid max-w-[77rem] gap-8 md:grid-cols-2">
             {services.map((s, i) => (
-              <li
-                key={s.title}
-                style={{ "--d": i } as React.CSSProperties}
-                className="group flex flex-col overflow-hidden rounded-[var(--radius-button)] border border-rose-gold bg-pearl shadow-[0_4px_16px_rgb(0_0_0/0.05)] transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]"
-              >
-                <div className="img-zoom relative h-40 overflow-hidden sm:h-[13.3rem]">
-                  {/* The Figma file shows the same tree canopy on all four cards. */}
-                  <Image src={photos.tree.src} alt="" fill placeholder="blur" sizes="(min-width: 768px) 600px, 100vw" className="object-cover" />
-                </div>
-                <div className="flex flex-1 flex-col gap-10 px-6 pt-10 pb-8 sm:px-8">
-                  <div>
-                    <p className="text-[1.125rem] font-medium text-obsidian">{s.eyebrow}</p>
-                    <h3 className="mt-2 text-[2rem] leading-[1.15] tracking-[-0.04em] text-obsidian sm:text-[2.25rem] xl:text-[2.5rem]">{s.title}</h3>
-                    <p className="mt-8 text-steel">{s.text}</p>
-                  </div>
-                  <ButtonLink href={s.href} variant="crimson" className="mt-auto self-start">
-                    Explore<span className="sr-only"> {s.title}</span>
-                  </ButtonLink>
-                </div>
+              <li key={s.title} style={{ "--d": i } as React.CSSProperties}>
+                {/* The Figma file shows the same tree canopy on all four cards. */}
+                <ServicePhotoCard eyebrow={s.eyebrow} title={s.title} text={s.text} href={s.href} photo={photos.tree} />
               </li>
             ))}
           </ul>
@@ -226,7 +210,7 @@ export default function HomePage() {
       ) : null}
 
       {/* Latest blogs and articles --------------------------------------------- */}
-      {figmaServices.length ? (
+      {cards.length ? (
         <section aria-labelledby="insights-title" className="relative isolate overflow-hidden bg-midnight py-24 surface-dark lg:py-[7.5rem]">
           <Squares className="top-16 -left-56 -z-10 size-[46rem] opacity-30" />
           <Squares className="-right-40 bottom-0 -z-10 size-[34rem] opacity-20" />
@@ -234,7 +218,7 @@ export default function HomePage() {
             <HomeHeading id="insights-title" overline="Insights" title="Latest blogs and articles." intro={homeSubtitle} dark />
             <div className="mt-10">
               <HomeCarousel label="Latest blogs and articles" seeMoreHref="/insights">
-                {figmaServices.map((s, i) => (
+                {cards.map((s, i) => (
                   <li
                     key={s.title}
                     className={cn(
@@ -360,37 +344,12 @@ export default function HomePage() {
       ) : null}
 
       {/* Final call to action ------------------------------------------------ */}
-      <section aria-labelledby="cta-title" className="bg-pearl pt-14 pb-20 lg:pt-12 lg:pb-24">
-        <div className="container-page">
-          <div
-            data-reveal="scale"
-            className="relative isolate mx-auto max-w-[77rem] overflow-hidden rounded-xl border border-rose-gold px-6 py-14 text-center surface-dark sm:px-8 sm:py-16"
-          >
-            <Image
-              src={photos.hill.src}
-              alt=""
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1280px) 1232px, 100vw"
-              className="-z-20 object-cover"
-              style={{ objectPosition: photos.hill.position }}
-            />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-obsidian/50" />
-            <h2 id="cta-title" className="mx-auto max-w-[40rem] font-display text-[2.25rem] leading-[1.15] text-white sm:text-[3rem] sm:leading-[3.6rem]">
-              {homeCta.title}
-            </h2>
-            <p className="mx-auto mt-6 max-w-[48rem] text-[1.125rem] leading-[1.6] text-white sm:text-[1.25rem] sm:leading-8">{homeCta.text}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-5">
-              <ButtonLink href={ENGAGEMENT_HREF} variant="crimson" data-magnetic="0.2">
-                Start a Project
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="onDark" className="text-rich-crimson" data-magnetic="0.2">
-                Contact Us
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CtaBand
+        title={homeCta.title}
+        text={homeCta.text}
+        primary={{ label: "Start a Project", href: ENGAGEMENT_HREF }}
+        secondary={{ label: "Contact Us", href: "/contact" }}
+      />
 
       {/* Newsletter -------------------------------------------------------------- */}
       <section aria-labelledby="newsletter-title" className="bg-pearl pb-20 lg:pb-24">

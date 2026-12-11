@@ -1,4 +1,7 @@
+import Image from "next/image";
 import { Card, CardLink, CardMore } from "@/components/ui/card";
+import { ButtonLink } from "@/components/ui/button";
+import type { Photo } from "@/content/images";
 import { FeatureIcon } from "@/components/ui/icon";
 import { getArmName } from "@/content/solutions";
 import { getIndustryName } from "@/content/industries";
@@ -6,6 +9,52 @@ import type { Article, CaseStudy, Course, Industry, Job, ServiceArm } from "@/ty
 import { formatDate } from "@/lib/utils";
 
 type HeadingLevel = "h2" | "h3";
+
+/**
+ * Service card from the Figma homepage ("What we are good at"): photograph, overline,
+ * large title, short text and a Rich Crimson "Explore" button. Render inside an <li>.
+ */
+export function ServicePhotoCard({
+  eyebrow,
+  title,
+  text,
+  href,
+  photo,
+  as: H = "h3",
+}: {
+  eyebrow?: string;
+  title: string;
+  text: string;
+  href: string;
+  photo: Photo;
+  as?: HeadingLevel;
+}) {
+  return (
+    <div className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-rose-gold bg-pearl shadow-[0_4px_16px_rgb(0_0_0/0.05)] transition-[translate,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
+      <div className="img-zoom relative h-40 overflow-hidden sm:h-[13.3rem]">
+        <Image
+          src={photo.src}
+          alt=""
+          fill
+          placeholder="blur"
+          sizes="(min-width: 768px) 600px, 100vw"
+          className="object-cover"
+          style={{ objectPosition: photo.position ?? "50% 50%" }}
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-10 px-6 pt-10 pb-8 sm:px-8">
+        <div>
+          {eyebrow ? <p className="text-[1.125rem] font-medium text-obsidian">{eyebrow}</p> : null}
+          <H className="mt-2 text-[2rem] leading-[1.15] tracking-[-0.04em] text-obsidian sm:text-[2.25rem] xl:text-[2.5rem]">{title}</H>
+          <p className="mt-8 text-steel">{text}</p>
+        </div>
+        <ButtonLink href={href} variant="crimson" className="mt-auto self-start">
+          Explore<span className="sr-only"> {title}</span>
+        </ButtonLink>
+      </div>
+    </div>
+  );
+}
 
 export function SolutionCard({ arm, as: H = "h3" }: { arm: ServiceArm; as?: HeadingLevel }) {
   return (

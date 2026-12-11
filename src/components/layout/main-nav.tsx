@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { CaretDown, List, X } from "@phosphor-icons/react";
-import { companyMenu, primaryNav, solutionsMenu, type NavLink } from "@/content/navigation";
+import { companyMenu, primaryNav, servicesMenu, solutionsMenu, type NavLink } from "@/content/navigation";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -101,14 +101,21 @@ export function DesktopNav() {
                 hidden={!expanded}
                 className={cn(
                   "menu-pop absolute top-full z-50 mt-3 rounded-[var(--radius-card)] bg-white p-3 text-charcoal shadow-[var(--shadow-card-hover)]",
-                  item.menu === "solutions" ? "-left-6 w-[44rem]" : "-right-4 w-80",
+                  item.menu === "solutions" ? "-left-6 w-[58rem] max-w-[calc(100vw-4rem)]" : "-right-4 w-80",
                 )}
               >
-                <ul className={cn("grid gap-1", item.menu === "solutions" && "grid-cols-2")}>
-                  {links.map((l) => (
-                    <MenuLink key={l.href} link={l} active={isActive(pathname, l.href)} />
-                  ))}
-                </ul>
+                {item.menu === "solutions" ? (
+                  <div className="grid grid-cols-[2fr_1fr] gap-3">
+                    <MenuGroup heading="Service arms" links={solutionsMenu} pathname={pathname} columns={2} />
+                    <MenuGroup heading="Services" links={servicesMenu} pathname={pathname} className="border-l border-mist pl-3" />
+                  </div>
+                ) : (
+                  <ul className="grid gap-1">
+                    {links.map((l) => (
+                      <MenuLink key={l.href} link={l} active={isActive(pathname, l.href)} />
+                    ))}
+                  </ul>
+                )}
                 {item.menu === "solutions" ? (
                   <div className="mt-2 border-t border-mist px-3 pt-3">
                     <Link href="/solutions" className="text-caption font-semibold text-ruby hover:underline">
@@ -122,6 +129,31 @@ export function DesktopNav() {
         })}
       </ul>
     </nav>
+  );
+}
+
+function MenuGroup({
+  heading,
+  links,
+  pathname,
+  columns = 1,
+  className,
+}: {
+  heading: string;
+  links: NavLink[];
+  pathname: string;
+  columns?: 1 | 2;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <p className="px-3 pt-1 pb-2 text-caption font-medium tracking-[0.04em] text-steel uppercase">{heading}</p>
+      <ul className={cn("grid gap-1", columns === 2 && "grid-cols-2")}>
+        {links.map((l) => (
+          <MenuLink key={l.href} link={l} active={isActive(pathname, l.href)} />
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -159,6 +191,7 @@ export function MobileNav() {
 
   const groups: { heading: string; links: NavLink[] }[] = [
     { heading: "Solutions", links: [{ label: "All solutions", href: "/solutions" }, ...solutionsMenu] },
+    { heading: "Services", links: servicesMenu },
     {
       heading: "Explore",
       links: primaryNav.filter((i): i is NavLink => "href" in i),

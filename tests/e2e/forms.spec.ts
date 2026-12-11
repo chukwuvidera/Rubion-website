@@ -53,6 +53,14 @@ test("Start a Project opens the engagement form in a dialog and closes back to t
   await expect(dialog).toBeHidden();
 });
 
+test("Figma service pages pre-select their service in the engagement form", async ({ page }) => {
+  await page.goto("/solutions/managed-it");
+  await page.getByRole("main").getByRole("link", { name: "Start a project" }).first().click();
+  const form = page.getByRole("dialog", { name: "Request engagement" });
+  await expect(form).toBeVisible();
+  await expect(form.getByLabel(/Service of interest/)).toHaveValue("Managed IT");
+});
+
 test("service pages have no inline inquiry form", async ({ page }) => {
   await page.goto("/solutions/cybersecurity-cloud");
   await expect(page.locator("#inquiry")).toHaveCount(0);

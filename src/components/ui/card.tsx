@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { cn } from "@/lib/utils";
 
-/** Card: 8px radius, white surface, soft shadow, 24px padding (Build Prompt §7). */
+/** Card: 6px radius, white surface, Champagne hairline and soft shadow (Figma), 24px padding. */
 export function Card({
   className,
   accent,
@@ -15,7 +15,7 @@ export function Card({
       data-spotlight=""
       data-tilt={tilt ? "5" : undefined}
       className={cn(
-        "group relative flex flex-col rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)]",
+        "group relative flex flex-col rounded-[var(--radius-card)] border border-champagne bg-white p-6 shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)]",
         accent && "border-t-[3px]",
         className,
       )}

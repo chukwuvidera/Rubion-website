@@ -2,11 +2,16 @@ import type { ContentStatus } from "@/types/content";
 
 /**
  * About page copy taken from the owner's Rubion Figma file (About us frame,
- * Dec 2026). The wording is the owner's; the facts in `stats` have not been
- * confirmed yet, so they keep the placeholder status (hidden in production
- * until approved). Vision comes from the Brand Guideline (site.vision).
+ * Dec 2026), word for word (owner, 2026-12-11). The wording is the owner's; the facts
+ * in `stats` have not been confirmed yet, so they keep the placeholder status (hidden
+ * in production until approved). The Figma vision is shorter than the Brand Guideline's
+ * (site.vision); the About page uses the Figma wording.
  */
 export const about = {
+  intro: {
+    status: "draft" as ContentStatus,
+    text: "Tell us about your project or operational challenges, and our strategic team will reach out with a tailored engagement plan.",
+  },
   story: {
     status: "draft" as ContentStatus,
     title: "Built to make technology work for African ambition.",
@@ -15,6 +20,18 @@ export const about = {
   mission: {
     status: "draft" as ContentStatus,
     text: "To deliver technology that works, reliably, responsibly, and in full context of the environments we serve.",
+  },
+  vision: {
+    status: "draft" as ContentStatus,
+    text: "To become Africa’s most trusted technology partner for organisations that cannot afford to get it wrong.",
+  },
+  /** Figma uses the same line under "People behind the work." and "What we believe". */
+  sectionIntro:
+    "Transforming African businesses through high-performance ICT solutions, strategic consulting, and robust operational frameworks.",
+  cta: {
+    status: "draft" as ContentStatus,
+    title: "Ready to restructure your technological foundation?",
+    text: "Speak with our senior consultants to understand how Rubion can drive operational excellence within your organization.",
   },
   stats: {
     status: "placeholder" as ContentStatus,

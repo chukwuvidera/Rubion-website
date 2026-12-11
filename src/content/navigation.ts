@@ -8,7 +8,7 @@ export interface NavLink {
 
 /**
  * Primary navigation (PRD §2.1), condensed for clarity (Build Prompt §3):
- * Solutions opens a mega-menu with all six service arms; About, Partnerships
+ * Solutions opens a mega-menu with the six service arms and the four Figma services; About, Partnerships
  * and Careers are grouped under "Company".
  */
 export const primaryNav: (NavLink | { label: string; menu: "solutions" | "company" })[] = [
@@ -26,6 +26,30 @@ export const solutionsMenu: NavLink[] = solutions.map((s) => ({
   href: s.href,
   description: s.summary,
 }));
+
+/**
+ * The four services designed in the owner's Figma file (2026-12-11), listed under "Services".
+ * Written out here rather than derived from services.ts, which would put every service page's
+ * copy into the client bundle (the menu is a client component). Keep in step with services.ts.
+ */
+export const servicesMenu: NavLink[] = [
+  {
+    label: "Custom Software Development",
+    href: "/solutions/custom-software-development",
+    description: "Software built around your business, not the other way around.",
+  },
+  { label: "Managed IT", href: "/solutions/managed-it", description: "Reliable technology support that keeps your business running." },
+  {
+    label: "Technology Partnerships",
+    href: "/solutions/technology-partnerships",
+    description: "The right technology is only powerful when it's implemented correctly.",
+  },
+  {
+    label: "Security Advisory",
+    href: "/solutions/security-advisory",
+    description: "Understand your security risks before they become business risks.",
+  },
+];
 
 export const companyMenu: NavLink[] = [
   { label: "About Rubion", href: "/about", description: "Our story, vision, values and leadership." },

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
  * Splits text into words wrapped for the word-by-word reveal.
  * `mode="load"` animates on page load (above the fold, CSS only);
  * `mode="reveal"` animates when scrolled into view.
- * Wrap a phrase in <Accent> to set it in ruby italic.
+ * Wrap a phrase in <Accent> to set it in Rich Crimson (Figma accent words).
  * Rendered on the server, so there is no hydration mismatch and no layout shift.
  */
 export function SplitWords({
@@ -53,14 +53,14 @@ export function SplitWords({
   );
 }
 
-/** Ruby italic emphasis inside a display headline. */
+/** Rich Crimson emphasis inside a display headline, upright as in the Figma file (7.8:1 on Pearl). */
 export function Accent({ children }: { children: React.ReactNode }) {
-  return <em className="font-display text-ruby italic">{children}</em>;
+  return <em className="font-display text-rich-crimson not-italic">{children}</em>;
 }
 
 /** Same as <Accent> for dark surfaces (Polished Ruby is not used on Obsidian). */
 export function AccentDark({ children }: { children: React.ReactNode }) {
-  return <em className="font-display text-rose-facet italic">{children}</em>;
+  return <em className="font-display text-rose-facet not-italic">{children}</em>;
 }
 
 /** Statement whose words brighten one by one as it scrolls through the viewport. */

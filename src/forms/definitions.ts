@@ -61,6 +61,10 @@ export const serviceInterestOptions = [
   "Technology Distribution & Partnerships",
   "Training, Workshops & Capacity Building",
   "Products & Platforms",
+  "Custom Software Development",
+  "Managed IT",
+  "Technology Partnerships",
+  "Security Advisory",
   "Not sure yet",
 ] as const;
 

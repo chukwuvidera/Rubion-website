@@ -42,7 +42,7 @@ export interface HomeService {
   eyebrow: string;
   title: string;
   text: string;
-  /** Closest existing service page (owner chose the four Figma services, 2026-12-11). */
+  /** The service page built from the Figma Services frames (2026-12-11). */
   href: string;
   photo: Photo;
   status: ContentStatus;
@@ -58,7 +58,7 @@ export const homeServices: HomeService[] = [
     eyebrow: "Building",
     title: "Custom Software Development",
     text: "Rigorous, methodology-driven execution ensuring complex transformations are delivered on time and within scope.",
-    href: "/solutions/enterprise-it-consulting",
+    href: "/solutions/custom-software-development",
     photo: photos.townAerial,
     status: "placeholder",
   },
@@ -66,7 +66,7 @@ export const homeServices: HomeService[] = [
     eyebrow: "Performance",
     title: "Managed IT",
     text: "Enterprise-grade security solutions protecting critical infrastructure from evolving cyber threats.",
-    href: "/solutions/cybersecurity-cloud",
+    href: "/solutions/managed-it",
     photo: photos.road,
     status: "placeholder",
   },
@@ -74,7 +74,7 @@ export const homeServices: HomeService[] = [
     eyebrow: "Performance",
     title: "Technology Partnerships",
     text: "Professional development programs in emerging technologies and industry certifications.",
-    href: "/solutions/technology-distribution",
+    href: "/solutions/technology-partnerships",
     photo: photos.cottage,
     status: "placeholder",
   },
@@ -82,7 +82,7 @@ export const homeServices: HomeService[] = [
     eyebrow: "Performance",
     title: "Security Advisory",
     text: "Innovative software solutions designed specifically for the African enterprise market.",
-    href: "/solutions/cybersecurity-cloud",
+    href: "/solutions/security-advisory",
     photo: photos.parkPath,
     status: "placeholder",
   },

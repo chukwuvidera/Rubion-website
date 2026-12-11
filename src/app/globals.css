@@ -60,9 +60,9 @@
   --text-overline: 0.8125rem;
   --text-overline--line-height: 1.4;
 
-  --radius-card: 8px;
+  --radius-card: 6px;
   --radius-button: 6px;
-  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.05);
   --shadow-card-hover: 0 6px 20px rgba(26, 10, 12, 0.12);
 }
 

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Buttons (Build Prompt §7 + accessibility fixes, SOURCE_OF_TRUTH §4.4).
  * - primary: Polished Ruby fill, white text (5.84:1). Only on white/Pearl backgrounds (Brand Guideline p3).
  *   Hover darkens to Deep Ruby (12.29:1) — Rose Facet is not used behind white text (3.94:1 fails AA).
- * - secondary: 1.5px Polished Ruby outline + Polished Ruby text (5.61:1 on Pearl).
+ * - secondary: Pearl fill, Champagne border, Obsidian text (Figma "Contact Us"); hover fills Champagne.
  * - ghost: text only, underline on hover.
  * - onDark / onDarkOutline: for Obsidian and Deep Ruby surfaces, where Polished Ruby is not allowed.
  * - crimson: Rich Crimson fill, white text (8.14:1). The Figma homepage uses it on photographs and
@@ -23,7 +23,7 @@ export const buttonVariants = cva(
         primary:
           "bg-ruby text-white [--btn-fill:var(--color-deep-ruby)] hover:shadow-[0_14px_30px_-12px_rgb(196_30_58/0.6)]",
         secondary:
-          "border-[1.5px] border-ruby bg-transparent text-ruby [--btn-fill:var(--color-ruby)] hover:text-white focus-visible:text-white",
+          "border border-champagne bg-pearl text-obsidian [--btn-fill:var(--color-champagne)] hover:border-rose-gold",
         ghost: "btn-ghost text-ruby [--btn-fill:transparent]",
         onDark: "bg-pearl text-deep-ruby [--btn-fill:var(--color-champagne)] hover:shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)]",
         crimson:

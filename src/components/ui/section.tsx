@@ -54,8 +54,8 @@ export function SectionHeading({
         <p
           data-reveal="fade"
           className={cn(
-            "mb-3 inline-flex items-center gap-3 text-overline font-semibold tracking-[0.12em] uppercase",
-            dark ? "text-champagne" : "text-ruby",
+            "mb-4 inline-flex items-center gap-3 text-[1rem] font-medium tracking-[0.04em] uppercase sm:text-[1.125rem]",
+            dark ? "text-white" : "text-obsidian",
           )}
         >
           {overline}
@@ -65,7 +65,7 @@ export function SectionHeading({
         id={id}
         className={cn(
           "font-display",
-          As === "h1" ? "text-h1" : size === "lg" ? "text-[2.25rem] leading-[1.08] sm:text-[2.875rem]" : "text-h2",
+          As === "h1" ? "text-h1" : size === "lg" ? "text-[2.5rem] leading-[1.1] sm:text-[3.5rem] sm:leading-[1.14]" : "text-h2",
           dark ? "text-pearl" : "text-obsidian",
         )}
       >

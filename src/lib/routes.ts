@@ -1,4 +1,4 @@
-import { solutionPages } from "@/content/solutions";
+import { serviceDetails } from "@/content/services";
 import { launchIndustries } from "@/content/industries";
 import { articles, caseStudies, courses, jobs, products } from "@/content/collections";
 import { isPlaceholder, visible } from "@/lib/placeholders";
@@ -28,7 +28,7 @@ export function siteRoutes(): { heading: string; links: RouteLink[] }[] {
     },
     {
       heading: "Solutions",
-      links: [link("All solutions", "/solutions"), ...solutionPages.map((s) => link(s.shortName, s.href))],
+      links: [link("All solutions", "/solutions"), ...serviceDetails.map((s) => link(s.shortName, s.href))],
     },
     {
       heading: "Products",

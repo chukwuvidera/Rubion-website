@@ -36,7 +36,7 @@ export function PageHero({
           <div className="load-in">
             <Breadcrumbs items={crumbs} />
           </div>
-          <div className="load-in relative isolate flex min-h-[24rem] items-end overflow-hidden rounded-[12px] bg-obsidian surface-dark sm:min-h-[28rem] lg:min-h-[30rem]">
+          <div className="load-in relative isolate flex min-h-[26rem] items-center overflow-hidden rounded-[12px] bg-obsidian surface-dark sm:min-h-[32rem] lg:min-h-[36rem]">
             <div aria-hidden="true" className="absolute inset-x-0 -top-[8%] -bottom-[8%] -z-20" data-parallax="-0.1">
               <Image
                 src={image.src}
@@ -55,17 +55,17 @@ export function PageHero({
             />
             <div className="w-full max-w-3xl p-7 sm:p-12 lg:p-16">
               {overline ? (
-                <p className="load-in mb-4 font-mono text-overline font-medium tracking-[0.14em] text-champagne uppercase" style={{ "--delay": "150ms" } as React.CSSProperties}>
+                <p className="load-in mb-5 text-[1rem] font-medium tracking-[0.04em] text-white uppercase sm:text-[1.125rem]" style={{ "--delay": "150ms" } as React.CSSProperties}>
                   {overline}
                 </p>
               ) : null}
-              <h1 className="font-display text-[2.5rem] leading-[1.05] text-pearl sm:text-[3.5rem] lg:text-[4.25rem]">
+              <h1 className="font-display text-[2.5rem] leading-[1.05] text-white sm:text-[3.75rem] lg:text-[4.5rem] lg:leading-[1.11]">
                 <SplitWords mode="load" baseDelay={200}>
                   {title}
                 </SplitWords>
               </h1>
               {intro ? (
-                <div className="load-in mt-5 max-w-2xl text-lead text-pearl/90" style={{ "--delay": "550ms" } as React.CSSProperties}>
+                <div className="load-in mt-5 max-w-2xl text-[1.125rem] leading-[1.6] text-white sm:text-[1.25rem]" style={{ "--delay": "550ms" } as React.CSSProperties}>
                   {intro}
                 </div>
               ) : null}
@@ -94,7 +94,7 @@ export function PageHero({
         <div className={cn("grid gap-10", aside && "lg:grid-cols-12 lg:items-center")}>
           <div className={cn(aside ? "lg:col-span-7" : "max-w-3xl")}>
             {overline ? (
-              <p className="load-in mb-4 inline-flex items-center gap-3 text-overline font-semibold tracking-[0.12em] text-ruby uppercase">
+              <p className="load-in mb-4 inline-flex items-center gap-3 text-[1rem] font-medium tracking-[0.04em] text-obsidian uppercase sm:text-[1.125rem]">
                 {overline}
               </p>
             ) : null}

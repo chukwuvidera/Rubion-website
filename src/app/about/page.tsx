@@ -4,17 +4,17 @@ import { DownloadSimple, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { ButtonLink } from "@/components/ui/button";
-import { FeatureIcon } from "@/components/ui/icon";
-import { ImagePlaceholder, PlaceholderBlock } from "@/components/ui/placeholder";
+import { ImagePlaceholder } from "@/components/ui/placeholder";
 import { CtaBand } from "@/components/sections/cta-band";
 import { GemMark } from "@/components/brand/gem-mark";
-import { Accent, AccentDark, SplitWords } from "@/components/motion/text";
+import { Accent, SplitWords } from "@/components/motion/text";
 import { JsonLd, organizationJsonLd } from "@/components/seo/json-ld";
 import { awards, certifications, team } from "@/content/collections";
 import { about } from "@/content/about";
 import { photos } from "@/content/images";
 import { site } from "@/content/site";
 import { showPlaceholders } from "@/lib/placeholders";
+import { ENGAGEMENT_HREF } from "@/lib/engagement";
 import { pageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +34,10 @@ const beliefTones = [
 ];
 
 /**
- * About page, laid out after the "About us" frame in the owner's Rubion Figma
- * file: story banner, figures, mission and vision with photography, founder,
- * beliefs, process and a photographic closing call to action.
+ * About page, built from the "About us" frame in the owner's Figma file (267:16273,
+ * December 2026): story banner, figures, mission and vision with photography,
+ * founder, beliefs, process and a photographic closing call to action.
+ * Copy: src/content/about.ts (Figma text, draft).
  */
 export default function AboutPage() {
   const showStats = about.stats.status !== "placeholder" || showPlaceholders;
@@ -52,14 +53,14 @@ export default function AboutPage() {
             <Breadcrumbs items={[{ name: "About", path: "/about" }]} />
           </div>
           <div className="mx-auto max-w-2xl text-center">
-            <p className="load-in font-mono text-overline font-medium tracking-[0.14em] text-charcoal uppercase">About us</p>
-            <h1 className="mt-3 font-display text-[3rem] leading-[1.05] text-obsidian sm:text-[4.25rem]">
+            <p className="load-in text-[1rem] font-medium tracking-[0.04em] text-obsidian uppercase sm:text-[1.125rem]">About us</p>
+            <h1 className="mt-4 font-display text-[3rem] leading-[1.05] text-rich-crimson sm:text-[4.5rem]">
               <SplitWords mode="load" baseDelay={120}>
-                Our <Accent>story</Accent>
+                Our story
               </SplitWords>
             </h1>
-            <p className="load-in mt-5 text-lead text-steel" style={{ "--delay": "400ms" } as React.CSSProperties}>
-              {site.description}
+            <p className="load-in mt-5 text-[1.125rem] text-steel sm:text-[1.25rem]" style={{ "--delay": "400ms" } as React.CSSProperties}>
+              {about.intro.text}
             </p>
             {site.companyProfileUrl ? (
               <div className="load-in mt-8" style={{ "--delay": "550ms" } as React.CSSProperties}>
@@ -71,19 +72,22 @@ export default function AboutPage() {
           </div>
 
           <div
-            className="load-in surface-dark relative isolate mt-14 grid overflow-hidden rounded-[16px] bg-obsidian px-7 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:px-16"
+            className="load-in surface-dark relative isolate mt-14 grid overflow-hidden rounded-[6px] bg-obsidian px-7 py-12 sm:px-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:px-16"
             style={{ "--delay": "500ms" } as React.CSSProperties}
           >
-            <Image src="/brand/bg-glow.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-bottom" />
-            <div aria-hidden="true" className="absolute top-6 left-24 -z-10 size-72 rounded-[40px] border border-pearl/10" />
-            <div aria-hidden="true" className="absolute top-20 left-40 -z-10 size-72 rounded-[40px] border border-pearl/10" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 bg-[radial-gradient(70%_45%_at_50%_115%,rgb(196_30_58/0.75),transparent_70%)]"
+            />
+            <div aria-hidden="true" className="absolute -top-16 left-24 -z-10 size-80 rotate-[-12deg] rounded-[48px] border border-white/10" />
+            <div aria-hidden="true" className="absolute top-10 left-[45%] -z-10 size-80 rotate-[-12deg] rounded-[48px] border border-white/10" />
             <div className="lg:col-span-8">
-              <h2 className="font-display text-[2.25rem] leading-[1.08] text-pearl sm:text-[3.25rem]">
+              <h2 className="font-display text-[2.25rem] leading-[1.1] text-white sm:text-[3.5rem]">
                 <SplitWords mode="load" baseDelay={650}>
-                  Built to make technology work for <AccentDark>African ambition.</AccentDark>
+                  {about.story.title}
                 </SplitWords>
               </h2>
-              <p className="load-in mt-6 max-w-xl text-lead text-pearl/85" style={{ "--delay": "1000ms" } as React.CSSProperties}>
+              <p className="load-in mt-6 max-w-xl text-[1.125rem] text-white/90" style={{ "--delay": "1000ms" } as React.CSSProperties}>
                 {about.story.text}
               </p>
             </div>
@@ -98,7 +102,7 @@ export default function AboutPage() {
 
       {/* Figures (owner's Figma; to confirm) */}
       {showStats ? (
-        <section aria-labelledby="figures-title" className="border-y border-mist bg-white">
+        <section aria-labelledby="figures-title" className="border-y border-champagne bg-white">
           <h2 id="figures-title" className="sr-only">
             Rubion in figures
           </h2>
@@ -107,7 +111,7 @@ export default function AboutPage() {
               {about.stats.items.map((s, i) => (
                 <div key={s.label} className="flex flex-col-reverse items-center text-center" style={{ "--d": i } as React.CSSProperties}>
                   <dt className="mt-2 text-caption text-steel">{s.label}</dt>
-                  <dd className="font-display text-[2.75rem] leading-none text-ruby">{s.value}</dd>
+                  <dd className="font-display text-[2.75rem] leading-none text-rich-crimson">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -126,12 +130,12 @@ export default function AboutPage() {
               {about.mission.text}
             </p>
           </div>
-          <figure data-reveal="clip" className="img-zoom relative aspect-[4/3] overflow-hidden rounded-[12px] ring-1 ring-ruby/40 lg:col-span-5 lg:col-start-8">
+          <figure data-reveal="clip" className="img-zoom relative aspect-[4/3] overflow-hidden rounded-[6px] ring-1 ring-rose-gold lg:col-span-5 lg:col-start-8">
             <Image src={photos.telescope.src} alt={photos.telescope.alt} fill placeholder="blur" sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" style={{ objectPosition: photos.telescope.position }} />
           </figure>
         </div>
         <div className="mt-20 grid gap-10 lg:mt-28 lg:grid-cols-12 lg:items-center">
-          <figure data-reveal="clip" className="img-zoom relative order-2 aspect-[4/3] overflow-hidden rounded-[12px] ring-1 ring-ruby/40 lg:order-1 lg:col-span-5">
+          <figure data-reveal="clip" className="img-zoom relative order-2 aspect-[4/3] overflow-hidden rounded-[6px] ring-1 ring-rose-gold lg:order-1 lg:col-span-5">
             <Image src={photos.dartboard.src} alt={photos.dartboard.alt} fill placeholder="blur" sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" style={{ objectPosition: "50% 60%" }} />
           </figure>
           <div className="order-1 lg:order-2 lg:col-span-6 lg:col-start-7">
@@ -139,7 +143,7 @@ export default function AboutPage() {
               Vision
             </h2>
             <p data-reveal className="mt-4 font-display text-[1.875rem] leading-[1.2] text-obsidian sm:text-[2.5rem]">
-              {site.vision}
+              {about.vision.text}
             </p>
           </div>
         </div>
@@ -153,7 +157,7 @@ export default function AboutPage() {
           id="leadership-title"
           align="center"
           title={<><Accent>People</Accent> behind the work.</>}
-          intro="The leadership responsible for how Rubion plans, delivers and supports every engagement."
+          intro={about.sectionIntro}
         />
         <ul className="mt-14 space-y-12">
           {team.map((m) => {
@@ -162,7 +166,7 @@ export default function AboutPage() {
               <li key={m.name} className="grid gap-10 lg:grid-cols-12 lg:items-center">
                 <div data-reveal="clip" className="lg:col-span-6">
                   {photo ? (
-                    <div className="img-zoom relative aspect-[4/3] overflow-hidden rounded-[12px] ring-1 ring-steel/20">
+                    <div className="img-zoom relative aspect-[4/3] overflow-hidden rounded-[6px] ring-1 ring-rose-gold">
                       <Image src={photo.src} alt={`Portrait of ${m.name}`} fill placeholder="blur" sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" style={{ objectPosition: photo.position }} />
                     </div>
                   ) : (
@@ -171,7 +175,7 @@ export default function AboutPage() {
                 </div>
                 <div data-reveal className="lg:col-span-5 lg:col-start-8">
                   <h3 className="font-display text-[1.875rem] leading-tight text-obsidian">{m.name}</h3>
-                  <p className="mt-1 text-caption font-semibold text-ruby">{m.role}</p>
+                  <p className="mt-1 text-caption font-semibold text-rich-crimson">{m.role}</p>
                   <p className="mt-5 text-lead text-charcoal">{m.bio}</p>
                   {m.linkedin ? (
                     <a href={m.linkedin} className="mt-5 inline-flex min-h-11 items-center gap-2 text-caption font-semibold text-ruby hover:underline">
@@ -192,10 +196,10 @@ export default function AboutPage() {
           id="beliefs-title"
           align="center"
           overline="Who we are"
-          title={<>What we <Accent>believe</Accent></>}
-          intro="The principles behind every engagement, whatever its size."
+          title={<Accent>What we believe</Accent>}
+          intro={about.sectionIntro}
         />
-        <ul data-stagger className="mt-14 grid overflow-hidden rounded-[16px] md:grid-cols-2">
+        <ul data-stagger className="mt-14 grid overflow-hidden rounded-[6px] md:grid-cols-2">
           {about.beliefs.items.map((b, i) => (
             <li key={b.title} className={cn("group relative p-8 transition-[filter] duration-500 hover:brightness-[1.04] sm:p-10", beliefTones[i])} style={{ "--d": i } as React.CSSProperties}>
               <span aria-hidden="true" className="absolute top-0 left-8 h-1 w-12 bg-current opacity-60 transition-[width] duration-700 group-hover:w-24 sm:left-10" />
@@ -207,44 +211,18 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      {/* Name origin + values (Brand Guideline) */}
-      <Section tone="obsidian" aria-labelledby="name-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <SectionHeading id="name-title" dark overline="Our name" title="Why we are called Rubion" />
-            <p data-reveal className="mt-6 text-lead text-pearl/85">
-              {site.nameOrigin}
-            </p>
-          </div>
-          <div className="hidden justify-center lg:col-span-5 lg:flex" data-parallax="0.1">
-            <div className="w-56 opacity-90">
-              <GemMark />
-            </div>
-          </div>
-        </div>
-        <h3 className="mt-16 text-overline font-semibold tracking-[0.12em] text-champagne uppercase">Our values</h3>
-        <ul data-stagger className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
-          {site.values.map((v) => (
-            <li key={v.name}>
-              <FeatureIcon name={v.icon} size={36} className="text-rose-facet" />
-              <p className="mt-4 text-h3 font-semibold text-pearl">{v.name}</p>
-              <p className="mt-2 text-pearl/80">{v.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
       {/* The Rubion process */}
-      <Section aria-labelledby="process-title">
-        <div className="surface-dark relative isolate overflow-hidden rounded-[16px] bg-obsidian px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
-          <Image src="/brand/bg-glow.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-top opacity-70" />
-          <p data-reveal="fade" className="font-mono text-overline font-medium tracking-[0.14em] text-champagne uppercase">How we work</p>
-          <h2 id="process-title" className="mt-4 font-display text-[2.25rem] leading-[1.1] text-pearl sm:text-[3rem]">
-            <SplitWords>
-              The Rubion <AccentDark>process.</AccentDark>
-            </SplitWords>
+      <Section aria-labelledby="process-title" className="pt-0 sm:pt-0 lg:pt-0">
+        <div className="surface-dark relative isolate overflow-hidden rounded-[6px] bg-obsidian px-6 py-12 sm:px-12 sm:py-16 lg:px-16">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_50%_0%,rgb(108_13_25/0.7),transparent_70%)]"
+          />
+          <p data-reveal="fade" className="text-[1rem] font-medium tracking-[0.04em] text-white uppercase sm:text-[1.125rem]">How we work</p>
+          <h2 id="process-title" className="mt-4 font-display text-[2.25rem] leading-[1.1] text-white sm:text-[3rem]">
+            <SplitWords>The Rubion process.</SplitWords>
           </h2>
-          <p data-reveal className="mt-3 text-pearl/80">
+          <p data-reveal className="mt-3 text-[#e0d5d5]">
             {about.process.intro}
           </p>
           <ol data-stagger className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -257,8 +235,8 @@ export default function AboutPage() {
                   <span aria-hidden="true" className="draw-line h-px flex-1 bg-pearl/25" style={{ "--d": i } as React.CSSProperties} />
                 </div>
                 <p className="mt-5 font-mono text-[0.75rem] tracking-[0.16em] text-champagne uppercase">Stage {["one", "two", "three", "four"][i]}</p>
-                <h3 className="mt-1 text-h3 font-semibold text-pearl">{s.title}</h3>
-                <p className="mt-2 text-caption text-pearl/75">{s.text}</p>
+                <h3 className="mt-1 text-h3 font-semibold text-white">{s.title}</h3>
+                <p className="mt-2 text-caption text-[#e0d5d5]">{s.text}</p>
               </li>
             ))}
           </ol>
@@ -281,28 +259,14 @@ export default function AboutPage() {
             ))}
           </ul>
         </Section>
-      ) : showPlaceholders ? (
-        <Section tone="mist" aria-labelledby="certs-title" className="py-12 sm:py-14 lg:py-16">
-          <h2 id="certs-title" className="sr-only">
-            Certifications and recognition
-          </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <PlaceholderBlock title="Certifications and accreditations">
-              Listed with issuer and date once Rubion supplies evidence. Hidden in production until then.
-            </PlaceholderBlock>
-            <PlaceholderBlock title="Company profile download">
-              A download button appears in the page header once a current, approved company profile PDF is supplied.
-            </PlaceholderBlock>
-          </div>
-        </Section>
       ) : null}
 
       <CtaBand
         image={photos.hill}
-        title={<>Ready to restructure your <AccentDark>technological foundation?</AccentDark></>}
-        text="Speak with our consultants to understand how Rubion can strengthen the systems your organisation depends on."
-        primary={{ label: "Start a Project", href: "/contact#consulting" }}
-        secondary={{ label: "View Open Roles", href: "/careers#listings" }}
+        title={about.cta.title}
+        text={about.cta.text}
+        primary={{ label: "Start a Project", href: ENGAGEMENT_HREF }}
+        secondary={{ label: "Contact Us", href: "/contact" }}
       />
     </>
   );

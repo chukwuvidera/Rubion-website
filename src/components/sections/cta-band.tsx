@@ -1,73 +1,59 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button";
-import { GemMark } from "@/components/brand/gem-mark";
 import { SplitWords } from "@/components/motion/text";
-import type { Photo } from "@/content/images";
+import { photos, type Photo } from "@/content/images";
 
 /**
- * Full-bleed closing call to action on Obsidian (Build Prompt §4.1 item 11).
- * The headline reveals word by word, the gem drifts with scroll and the buttons
- * are magnetic. Buttons use the on-dark variants because Polished Ruby may only
- * sit on white or Pearl (Brand Guideline p3).
+ * Closing call to action, after the Figma file (Homepage, About us): a rounded
+ * photograph with a Rose Gold border, centred white copy, a Rich Crimson primary
+ * button and a Pearl secondary button. Polished Ruby is not used on the photo
+ * (Brand Guideline p3); Rich Crimson carries white text at 8.14:1.
  */
 export function CtaBand({
   title,
   text,
   primary,
   secondary,
-  image,
+  image = photos.hill,
+  id = "cta-title",
 }: {
   title: React.ReactNode;
   text: string;
-  primary: { label: string; href: string };
+  primary: { label: string; href: string; service?: string };
   secondary?: { label: string; href: string };
-  /** Optional photograph behind the band (Figma closing CTA), under an Obsidian wash. */
   image?: Photo;
+  /** Id of the heading; pages with one band can keep the default. */
+  id?: string;
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-obsidian surface-dark">
-      {image ? (
-        <>
-          <div aria-hidden="true" className="absolute inset-x-0 -top-[12%] -bottom-[12%] -z-20" data-parallax="-0.12">
-            <Image
-              src={image.src}
-              alt=""
-              fill
-              placeholder="blur"
-              sizes="100vw"
-              className="object-cover"
-              style={{ objectPosition: image.position ?? "50% 50%" }}
-            />
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(26_10_12/0.92)_0%,rgb(26_10_12/0.78)_50%,rgb(26_10_12/0.5)_100%)]"
+    <section aria-labelledby={id} className="bg-pearl pt-14 pb-20 lg:pt-12 lg:pb-24">
+      <div className="container-page">
+        <div
+          data-reveal="scale"
+          className="relative isolate mx-auto max-w-[77rem] overflow-hidden rounded-xl border border-rose-gold px-6 py-14 text-center surface-dark sm:px-8 sm:py-16"
+        >
+          <Image
+            src={image.src}
+            alt=""
+            fill
+            placeholder="blur"
+            sizes="(min-width: 1280px) 1232px, 100vw"
+            className="-z-20 object-cover"
+            style={{ objectPosition: image.position ?? "50% 50%" }}
           />
-        </>
-      ) : (
-        <Image src="/brand/bg-glow.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-bottom opacity-90" />
-      )}
-      <div
-        aria-hidden="true"
-        data-parallax="0.18"
-        className="pointer-events-none absolute top-1/2 -right-24 -z-10 hidden w-[26rem] -translate-y-1/2 opacity-25 md:block lg:right-8 lg:opacity-40"
-      >
-        <GemMark />
-      </div>
-      <div className="container-page py-24 sm:py-32">
-        <div className="max-w-3xl">
-          <h2 className="font-display text-[2.25rem] leading-[1.08] text-pearl sm:text-[3.25rem]">
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-obsidian/55" />
+          <h2 id={id} className="mx-auto max-w-[44rem] font-display text-[2.25rem] leading-[1.15] text-white sm:text-[3rem] sm:leading-[3.6rem]">
             <SplitWords>{title}</SplitWords>
           </h2>
-          <p data-reveal className="mt-6 max-w-2xl text-lead text-pearl/85" style={{ "--d": 3 } as React.CSSProperties}>
+          <p data-reveal className="mx-auto mt-6 max-w-[48rem] text-[1.125rem] leading-[1.6] text-white sm:text-[1.25rem] sm:leading-8" style={{ "--d": 2 } as React.CSSProperties}>
             {text}
           </p>
-          <div data-reveal className="mt-10 flex flex-wrap gap-3" style={{ "--d": 4 } as React.CSSProperties}>
-            <ButtonLink href={primary.href} variant="onDark" arrow data-magnetic="0.3">
+          <div data-reveal className="mt-8 flex flex-wrap justify-center gap-5" style={{ "--d": 3 } as React.CSSProperties}>
+            <ButtonLink href={primary.href} data-service={primary.service} variant="crimson" data-magnetic="0.2">
               {primary.label}
             </ButtonLink>
             {secondary ? (
-              <ButtonLink href={secondary.href} variant="onDarkOutline" data-magnetic="0.3">
+              <ButtonLink href={secondary.href} variant="onDark" className="text-rich-crimson" data-magnetic="0.2">
                 {secondary.label}
               </ButtonLink>
             ) : null}

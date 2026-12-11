@@ -106,7 +106,7 @@ On 2026-12-09 the owner asked for the site to be as dramatic and interesting as 
 |---|---|---|
 | Gem facets assemble on load, light sweep, gentle bob | Home hero | `components/brand/gem-mark.tsx` (24 facets from the brand SVG) |
 | Headline rises word by word | Hero H1s (on load); section H2s (on scroll) | `<SplitWords>`, rendered on the server |
-| Ruby italic accent phrase | Display headings | DM Serif Display Italic (`<Accent>` / `<AccentDark>`) |
+| Accent phrase | Display headings | DM Serif Display, upright, Rich Crimson on light (`<Accent>`) and Rose Facet on dark (`<AccentDark>`), as in Figma (2026-12-11) |
 | Reveal on scroll, staggered lists | Every section | `data-reveal`, `data-stagger` |
 | Scroll-scrubbed statement | Home "Who we are" | `<ScrubText>` |
 | Service-arm marquee (pauses on hover) | Home | `<Marquee>` |
@@ -148,8 +148,8 @@ Type-scale change for impact (owner request): the home display H1 goes up to 84p
 | Route | Notes |
 |---|---|
 | `/` | PRD §3.1 + Build Prompt §4.1 section order |
-| `/about` | Story placeholder, vision, values, leadership, credentials |
-| `/solutions`, `/solutions/[slug]` ×5 | Enterprise IT Consulting, Government Technology, Cybersecurity & Cloud, Technology Distribution, Training & Capacity Building |
+| `/about` | Built from the Figma About us frame (267:16273): story banner, figures, mission and vision, founder, beliefs, process, photo CTA. Copy in `src/content/about.ts`. |
+| `/solutions`, `/solutions/[slug]` ×9 | The five PRD arms (Enterprise IT Consulting, Government Technology, Cybersecurity & Cloud, Technology Distribution, Training & Capacity Building) and the four Figma services (Custom Software Development, Managed IT, Technology Partnerships, Security Advisory). All nine use the Figma Services template; data in `src/content/services.ts`. |
 | `/products`, `/products/[slug]` | Products & Platforms is the 6th arm (PRD §2.1). Shows coming soon plus an interest form. |
 | `/industries`, `/industries/[slug]` ×3 | Phase 1: Finance & Banking, Public Sector, Education. Healthcare, Energy, FMCG and Telecoms are listed only. |
 | `/case-studies`, `/case-studies/[slug]` | Filters by industry and service arm |
@@ -161,7 +161,7 @@ Type-scale change for impact (owner request): the home display H1 goes up to 84p
 | `/privacy-policy`, `/terms`, `/cookies`, `/accessibility`, `/sitemap` | Legal pages are outlines awaiting legal review |
 | `/sitemap.xml`, `/robots.txt` | Placeholder pages are excluded and noindexed. `/admin`, `/studio` and `/api` are disallowed. |
 
-Primary navigation: Solutions (menu of six), Products, Industries, Case Studies, Training, Insights, Company (About, Partnerships, Careers), plus a "Contact us" button.
+Primary navigation: Solutions (menu: six service arms and four services), Products, Industries, Case Studies, Training, Insights, Company (About, Partnerships, Careers), plus a "Contact us" button.
 
 ---
 
@@ -274,6 +274,12 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | Use the Figma home text word for word. Figures, case-study cards, service descriptions and the footer address are Figma filler, stored as placeholders in `src/content/home.ts` and `navigation.ts` | Owner |
 | 2026-12-11 | Home shows Figma's four services (Custom Software Development, Managed IT, Technology Partnerships, Security Advisory), linked to the closest service pages | Owner |
 | 2026-12-11 | Footer keeps the confirmed email and phone instead of the Figma sample contacts; the newsletter typo "newletter" is corrected; Figma's template thumbnails (Relume, Figma tutorials) are replaced with Rubion photography | Claude |
+| 2026-12-11 | Rebuild the other pages from Figma (About us and the Services frames) and carry the new style across the site | Owner |
+| 2026-12-11 | The four Figma services get their own pages under `/solutions/` (custom-software-development, managed-it, technology-partnerships, security-advisory) instead of being mapped onto PRD arms whose scope differs. The five PRD arms keep their pages and their copy, restyled with the same Figma template. Home service cards and a new "Services" group in the Solutions menu link to the new pages. | Claude |
+| 2026-12-11 | Figma service text is used word for word (draft), including text Figma repeats from another frame: the process step descriptions on Managed IT and Security Advisory, the closing on Technology Partnerships and the "Built for massive throughput" audience subtitle. The Figma sample case study and the empty "What's included" groups are placeholders. | Claude |
+| 2026-12-11 | Third-party brand logos in the Figma Technology Partnerships frame (client logos and the platform strip) are not shown; the platforms are named in text, as a placeholder, until partnerships and logo permissions are confirmed (PRD §3.1) | Claude |
+| 2026-12-11 | About follows Figma: Figma subtitle and vision wording, "People behind the work" and beliefs intros, CTA with "Contact Us". The "Why we are called Rubion" / values section and the certifications placeholder are removed (not in Figma; values remain on /careers). The founder keeps the confirmed name Praise Kelechi O. (Figma shows a different surname). | Claude |
+| 2026-12-11 | Site-wide style from Figma: upright Rich Crimson accent words, DM Sans uppercase overlines in Obsidian (white on dark), larger section titles, 6px card radius with a Champagne hairline, Pearl/Champagne secondary button, photo CTA box (Rich Crimson + Pearl buttons) for every closing band. The Figma frames' black footer is not used; the Midnight home footer stays. | Claude |
 
 ---
 
@@ -292,4 +298,6 @@ No CRM vendor is hard-coded. Analytics are GTM/GA4, loaded only after cookie con
 | 2026-12-11 | "What's included" accordions on service pages open one group at a time (`<details name>`, with a fallback in `MotionController` for older browsers). The site has no other accordions; the desktop menus already open one at a time. |
 | 2026-12-11 | Removed the `PlaceholderTag` badge component and all 30 of its uses (including the badge inside `PlaceholderBlock`). |
 | 2026-12-11 | Reverted the trial dark home hero (never merged to main). Kept its test fix: the header motion test waits for the motion controller before scrolling. |
+| 2026-12-11 | Service pages rebuilt from the Figma Services frames as one data-driven template (`src/app/solutions/[slug]/page.tsx`, `src/content/services.ts`): photo banner, two statements (alignment per page), overview (photo or platforms panel), audience, approach (stacked, side or centred; Deep Ruby or Midnight), "What's included" (centred or side, with group descriptions), "How we engage" with process steps in rows of three, Figma case-study card, Champagne closing box. Four new routes; "Services" group in the Solutions menu and mobile drawer; services section on /solutions (`ServicePhotoCard`, shared with home); four new "Service of interest" options; routes added to the smoke and axe suites plus a pre-selection test. |
+| 2026-12-11 | About rebuilt from the Figma About us frame; `CtaBand` is now the Figma photo CTA box (used on home, About and the listing pages); `Accent`, `SectionHeading`, `PageHero`, `Card` and the `secondary` button restyled site-wide. |
 | 2026-12-11 | Home rebuilt from Figma: photo hero with a strip, "Meet your enterprise expert" cards, coast landscape, four service cards, "Rubion Figures", insights carousel (`HomeCarousel`), "What we've built", photo CTA and an inline newsletter (`LeadForm inline`). New `crimson` and `neutral` button variants, `.card-rings` and `.bg-topo` decorations, `cottage.jpg` from the Figma file. Header is light (80px tall from 1024px); footer is Midnight with a CSS watermark. |

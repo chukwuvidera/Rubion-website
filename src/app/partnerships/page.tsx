@@ -79,7 +79,7 @@ export default function PartnershipsPage() {
         <ol data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} data-spotlight="" className="relative rounded-[var(--radius-card)] bg-white p-6 shadow-[var(--shadow-card)] transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">
-              <span className="font-display text-[2.75rem] leading-none text-ruby italic">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-display text-[2.75rem] leading-none text-rich-crimson">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-h3 font-semibold text-obsidian">{s.title}</h3>
               <p className="mt-2 text-steel">{s.text}</p>
             </li>
